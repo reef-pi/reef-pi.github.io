@@ -5,6 +5,8 @@ linktitle: Telemetry
 title: Telemetry
 highlight: true
 weight: 5
+aliases:
+- /build-guides/telemetry/
 keywords:
 - reef-pi
 - reef tank
@@ -12,6 +14,8 @@ keywords:
 - raspberry pi
 - coral
 ---
+
+**Historical guide:** Screenshots and some settings below reflect older releases. Consult your installed controller and its release notes for version-specific capabilities.
 
 Telemetry features in reef-pi allow users to capture, visualize and alert on sensor or controller health data. Telemetry functionality help in avoiding tank accidents due to equipment failure (such as a bad heater cooking up a reef tank) or to understand long-term trends in tank parameters. This guide will walk through the basic telemetry features and how to configure them. This guide assumes you have a running reef-pi controller already. Follow the [general guides](/guides/) first  if you do not have a working reef-pi installation.
 

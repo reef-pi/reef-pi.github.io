@@ -7,26 +7,30 @@
         <p>
           Welcome to the official website of reef-pi, an opensource reef tank controller based on <a href='https://www.raspberrypi.org/'>Raspberry Pi</a>
         </p>
+        <p><strong>Downloads:</strong> <a href="https://github.com/reef-pi/reef-pi/releases/tag/6.0">6.0 stable</a> · <a href="https://github.com/reef-pi/reef-pi/releases/tag/7.0-rc1">7.0 RC1</a> (bench testing only, not for live aquarium upgrades). Start with the <a href="/guides/install/">installation guide</a> or <a href="/additional-documentation/upgrade/">upgrade and rollback guide</a>.</p>
+        <p><small>Historical dashboard and controller build examples:</small></p>
         <div>
           <table>
             <tr>
               <td><img src='/img/dashboard.png' alt='dashboard' border='1'/></td>
               <td><img src='/img/aio.png' alt='aio-build' border='1'/></td>
+            </tr>
           </table>
         </div>
         <p>
-          reef-pi is a <a href="/additional-documentation/values">modular, affordable</a> and <a href='/additional-documentation/api/'>extendable</a> <a href='https://en.wikipedia.org/wiki/Do_it_yourself'>DIY</a> controller that can automate day to day reef keeping chores such as auto top off, temperature control, dawn to dusk light cycle, automated dosing, ph monitoring and more.
+          reef-pi is a <a href="/additional-documentation/values">modular, affordable</a> and <a href='/additional-documentation/open-api/'>extendable</a> <a href='https://en.wikipedia.org/wiki/Do_it_yourself'>DIY</a> controller that can automate day to day reef keeping chores such as auto top off, temperature control, dawn to dusk light cycle, automated dosing, ph monitoring and more.
         </p>
         <p>
           reef-pi project provides opensource software, parts list and documentation for building the physical controller. Users build the physical controller using these guides and software.
         </p>
         <p>
-        Following is a list of introductory, step by step tutorials on how to build reef-pi controller. We recommend starting with the <a href='https://learn.adafruit.com/reef-pi-installation-and-configuration'>first guide</a> that covers software installation & configuration and then use the individual feature specific guides for your build.
+        Following is a list of introductory, step by step tutorials on how to build reef-pi controller. We recommend starting with the <a href='/guides/install/'>first guide</a> that covers software installation & configuration and then use the individual feature specific guides for your build.
+        </p>
         <ul>
           <li>
-            <a href='https://learn.adafruit.com/reef-pi-installation-and-configuration'>Software installation & configuration</a>
+            <a href='/guides/install/'>Software installation & configuration</a>
           </li>
-            <a href='https://learn.adafruit.com/reef-pi-power-controller'>Power controller</a>
+          <li><a href='https://learn.adafruit.com/reef-pi-power-controller'>Power controller</a></li>
           <li>
             <a href='https://learn.adafruit.com/reef-pi-guide-3-temperature-controller'>Temperature controller </a>
           </li>
@@ -43,6 +47,7 @@
             <a href='https://learn.adafruit.com/reef-pi-guide-5-dosing-controller'>Dosing controller</a>
           </li>
         </ul>
+        <p>
           The <a href='/guides/'>guides</a> section provides documentation on how to build a reef-pi controller.
         </p>
         <p>
@@ -51,7 +56,7 @@
       </div>
       <div>
         <p>
-          reef-pi software development happens on <a href='https://github.com/reef-pi/reef-pi'>github</a>. A comprehensive <a href='/additional-documentation/development/'> development environment setup</a> guide is also available if you are interested. reef-pi's ongoing development can be followed at <a href="https://www.reef2reef.com/threads/reef-pi-an-open-source-raspberry-pi-based-reef-tank-controller.289256">reef2reef</a> master thread. Website specific bugs & improvements can be reported <a href='https://github.com/reef-pi/website/issues/new'>here</a>. For general enquiry, contact at <a href="https://twitter.com/{{ .Site.Params.Social.Twitter }}">@{{ .Site.Params.Social.Twitter }}</a> or by <a href="mailto:{{ .Site.Params.Social.Email }}">email</a>
+          reef-pi software development happens on <a href='https://github.com/reef-pi/reef-pi'>github</a>. A comprehensive <a href='/additional-documentation/development/'> development environment setup</a> guide is also available if you are interested. reef-pi's ongoing development can be followed at <a href="https://www.reef2reef.com/threads/reef-pi-an-open-source-raspberry-pi-based-reef-tank-controller.289256">reef2reef</a> master thread. Website specific bugs & improvements can be reported <a href='https://github.com/reef-pi/reef-pi.github.io/issues/new'>here</a>. For general enquiry, contact at <a href="https://twitter.com/{{ .Site.Params.Social.Twitter }}">@{{ .Site.Params.Social.Twitter }}</a> or by <a href="mailto:{{ .Site.Params.Social.Email }}">email</a>
         </p>
     {{ partial "social.html" . }}
   </div>

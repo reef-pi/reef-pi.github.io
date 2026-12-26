@@ -25,13 +25,13 @@ custom_css = ["css/img.css"]
         name = "guides"
         identifier = "guides"
         weight = 50
-        pageRef = '/guides'
+        url = '/guides/'
 
       [[languages.en-us.menus.main]]
         name = "additional documentation"
         identifier = "additional documentation"
         weight = 100
-        pageRef = '/additional-documentation'
+        url = '/additional-documentation/'
 
   [languages.es-es]
     weight = 2
@@ -43,10 +43,10 @@ custom_css = ["css/img.css"]
       name = "Guias"
       identifier = "guides"
       weight = 50
-      pageRef = '/guides'
+      url = '/es-es/guides/'
 
     [[languages.es-es.menus.main]]
       name = "Documentación adicional"
       identifier = "additional documentation"
       weight = 100
-      pageRef = '/additional-documentation'
+      url = '/es-es/additional-documentation/'

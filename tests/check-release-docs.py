@@ -1,0 +1,47 @@
+"""Release navigation regression checks against Hugo output (stdlib only)."""
+import sys
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.links = []
+        self.feed(path.read_text())
+    def handle_starttag(self, tag, attrs):
+        for key, value in attrs:
+            if key in ('href', 'src') and value:
+                self.links.append(value)
+
+root = Path(sys.argv[1])
+paths = ['index.html', 'es-es/index.html', 'guides/install/index.html',
+         'additional-documentation/upgrade/index.html', 'additional-documentation/headless/index.html',
+         'additional-documentation/open-api/index.html', 'additional-documentation/api/index.html',
+         'build-guides/telemetry/index.html']
+for path in paths:
+    assert (root / path).is_file(), f'Missing generated route: {path}'
+for path in paths[:2]:
+    page = Page(root / path)
+    prefix = '/es-es' if path.startswith('es-es/') else ''
+    assert prefix + '/guides/' in page.links, path
+    assert prefix + '/additional-documentation/' in page.links, path
+    assert '/guides/install/' in page.links, path
+    assert '/additional-documentation/open-api/' in page.links, path
+    assert 'https://github.com/reef-pi/reef-pi/releases/tag/7.0-rc1' in page.links, path
+    assert 'https://github.com/reef-pi/reef-pi/releases/tag/6.0' in page.links, path
+for path in paths[:6]:
+    for link in Page(root / path).links:
+        target = urlsplit(link)
+        if not target.scheme and not target.netloc and target.path.startswith('/'):
+            file = root / target.path.lstrip('/')
+            assert file.is_file() or (file / 'index.html').is_file(), f'{path}: {link}'
+for alias, expected in [(paths[6], '/additional-documentation/open-api/'), (paths[7], '/additional-documentation/telemetry/')]:
+    assert 'https://reef-pi.github.io' + expected in Page(root / alias).links, alias
+api = (root / paths[5]).read_text()
+assert 'master/swagger.json' not in api
+assert '/assets/api.html' in api
+install = (root / paths[2]).read_text()
+for suffix in ('pi0.deb', 'pi3.deb', 'piarm64.deb', 'x86.deb', 'SHA256SUMS'):
+    assert suffix in install, suffix
+print('Release navigation, historical aliases, package names and API checks passed')

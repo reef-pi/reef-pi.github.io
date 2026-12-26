@@ -5,6 +5,8 @@ linktitle: API
 title: API
 highlight: true
 weight: 20
+aliases:
+- /additional-documentation/api/
 keywords:
 - api
 - swagger
@@ -16,16 +18,10 @@ keywords:
 - raspberry pi
 ---
 
-## API V3
+## Version-matched API reference
 
-reef-pi provides http json API. Entire UI is powered by the API. API requests needs to be authenticated
-using session (cookie). He is an example of getting the list of equipment
-```
-curl -X POST -c cookie.txt -d '{"user":"reef-pi", "password":"reef-pi"}' http://reef-pi.local/auth/signin
-curl -b cookie.txt http://reef-pi.local/api/equipment
-```
-Every reef-pi installation ships with its API doc, linked directly from the footer section of the app.
-A copy of version 3.x API is accessible from [here](/api.html)
+reef-pi provides an HTTP JSON API used by its web interface. For 7.0 RC1, see the [pinned OpenAPI 3.0.3 specification](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/openapi/openapi.yaml). A running installation includes its own API documentation at `/assets/api.html` (append this path to the controller's address). Use the documentation for the version you actually run.
 
-<redoc spec-url='https://raw.githubusercontent.com/reef-pi/reef-pi/master/swagger.json'></redoc>
-<script src="https://cdn.jsdelivr.net/npm/redoc@next/bundles/redoc.standalone.js"> </script>
+Session authentication uses the `auth` cookie set by `POST /auth/signin`; send JSON with the appropriate Content-Type and use the same controller origin. Keep credentials and session cookies private. Verify write requests on a spare controller first.
+
+The [archived version 3.x API](/api.html) remains available for historical reference; it is not the 7.0 specification.
