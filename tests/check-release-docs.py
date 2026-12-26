@@ -26,7 +26,7 @@ for path in paths[:2]:
     prefix = '/es-es' if path.startswith('es-es/') else ''
     assert prefix + '/guides/' in page.links, path
     assert prefix + '/additional-documentation/' in page.links, path
-    assert '/guides/install/' in page.links, path
+    assert prefix + '/guides/install/' in page.links, path
     assert '/additional-documentation/open-api/' in page.links, path
     assert 'https://github.com/reef-pi/reef-pi/releases/tag/7.0-rc1' in page.links, path
     assert 'https://github.com/reef-pi/reef-pi/releases/tag/6.0' in page.links, path
@@ -73,7 +73,7 @@ for link in Page(quickstart).links:
     if target.path.endswith('.png'):
         assert target.path.startswith('/reef-pi/reef-pi/blob/7.0-rc1/docs/guides/'), link
 assert '/guides/quickstart/' in Page(root / 'index.html').links
-assert '/guides/quickstart/' in Page(root / 'es-es/index.html').links
+assert '/es-es/guides/quickstart/' in Page(root / 'es-es/index.html').links
 for path, fragments in {
     'additional-documentation/drivers/index.html': ['gpiochip0', '/dev/i2c-1', 'pwmchip0', 'PCA9685', 'ds18b20', 'esphome', 'wled', 'tasmota-http', 'flowmeter', 'not registered'],
     'additional-documentation/telemetry/index.html': ['/x/metrics', 'Enable Prometheus', 'system_cpu_temp', 'producer freshness', 'Enable profiling', '/debug/pprof/', 'not authenticated'],
@@ -89,4 +89,15 @@ for path, fragments in {
         if not target.scheme and not target.netloc and target.path.startswith('/'):
             file_target = root / target.path.lstrip('/')
             assert file_target.is_file() or (file_target / 'index.html').is_file(), f'{path}: {link}'
-print('Release navigation, aliases, package/API, safety, UI, drivers and observability checks passed')
+for route, english, phrase in [
+    ('guides/install', 'guides/install', 'versión candidata'),
+    ('guides/quickstart', 'guides/quickstart', 'no están incluidos en rc1'),
+    ('additional-documentation/upgrade', 'additional-documentation/upgrade', 'controlador de repuesto'),
+    ('additional-documentation/safety', 'additional-documentation/safety', 'corte de alimentación independiente'),
+    ('additional-documentation/telemetry', 'additional-documentation/telemetry', 'no exige autenticación'),
+]:
+    translation = root / 'es-es' / route / 'index.html'
+    assert translation.is_file(), route
+    assert '/' + english + '/' in Page(translation).links, route
+    assert phrase in translation.read_text().lower(), route
+print('Release navigation, package/API, safety, UI, drivers, observability and Spanish summary checks passed')

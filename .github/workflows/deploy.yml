@@ -3,20 +3,34 @@ on:
   push:
     branches:
       - master
+permissions:
+  contents: write
+concurrency:
+  group: website-deploy-master
+  cancel-in-progress: false
 jobs:
   build:
-    name: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    name: Build, validate and deploy
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v2
+        with:
+          persist-credentials: false
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v2
         with:
           hugo-version: "0.74.2"
-      - run: |
+      - name: Fetch pinned theme
+        run: |
           git clone -b 1.1 --depth 1 https://github.com/nurlansu/hugo-sustain.git themes/hugo-sustain
+          test "$(git -C themes/hugo-sustain rev-parse HEAD)" = b93a61f503c6ba33f7719ea5fa43430d3335d2e4
       - name: Build
         run: hugo --minify
+      - name: Release documentation navigation
+        run: python3 tests/check-release-docs.py public
+      - name: Local links, assets and basic accessibility semantics
+        run: python3 tests/check-site.py public
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v3
         with:
