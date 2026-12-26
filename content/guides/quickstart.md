@@ -31,7 +31,7 @@ The [RC1 dashboard render path](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/
 
 ## Configure one feature at a time
 
-Each hardware feature depends on its actual driver and connector. Start with safe known inputs or an inert dummy load, and verify the board's pin numbering and ratings using hardware documentation. In **Configuration → Drivers** check your device driver, then **Configuration → Connectors → Add connector** and select the correct type, driver and pin/channel. Do not assume a PWM channel number is a physical GPIO number. Leave unrelated automation disabled.
+Each hardware feature depends on its actual driver and connector. Start with safe known inputs or an inert dummy load, and verify the board's pin numbering and ratings using hardware documentation. In **Configuration → Drivers** check your device driver, then **Configuration → Connectors → Add connector** and select the correct type, driver and pin/channel. Do not assume a PWM channel number is a physical GPIO number. Check the [RC1 driver and connector reference](/additional-documentation/drivers/) for the actual interfaces and limitations. Leave unrelated automation disabled.
 
 ### Equipment
 

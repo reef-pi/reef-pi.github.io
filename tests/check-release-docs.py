@@ -74,4 +74,19 @@ for link in Page(quickstart).links:
         assert target.path.startswith('/reef-pi/reef-pi/blob/7.0-rc1/docs/guides/'), link
 assert '/guides/quickstart/' in Page(root / 'index.html').links
 assert '/guides/quickstart/' in Page(root / 'es-es/index.html').links
-print('Release navigation, historical aliases, package/API, safety and UI guidance checks passed')
+for path, fragments in {
+    'additional-documentation/drivers/index.html': ['gpiochip0', '/dev/i2c-1', 'pwmchip0', 'PCA9685', 'ds18b20', 'esphome', 'wled', 'tasmota-http', 'flowmeter', 'not registered'],
+    'additional-documentation/telemetry/index.html': ['/x/metrics', 'Enable Prometheus', 'system_cpu_temp', 'producer freshness', 'Enable profiling', '/debug/pprof/', 'not authenticated'],
+    'additional-documentation/open-api/index.html': ['OpenAPI 3.0.3', 'same-origin', '/api/equipment', '/assets/openapi.yaml'],
+    'additional-documentation/development/index.html': ['1.26.2', '22.12', 'npm ci', 'make api-doc', 'make smoke', 'DEV_MODE', '0.0.0.0:8080'],
+}.items():
+    file = root / path
+    assert file.is_file(), f'Missing driver/observability route: {path}'
+    for frag in fragments:
+        assert frag.lower() in file.read_text().lower(), f'{path}: {frag}'
+    for link in Page(file).links:
+        target = urlsplit(link)
+        if not target.scheme and not target.netloc and target.path.startswith('/'):
+            file_target = root / target.path.lstrip('/')
+            assert file_target.is_file() or (file_target / 'index.html').is_file(), f'{path}: {link}'
+print('Release navigation, aliases, package/API, safety, UI, drivers and observability checks passed')
