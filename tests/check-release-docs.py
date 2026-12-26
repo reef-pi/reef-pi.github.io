@@ -60,4 +60,18 @@ for path, fragments in {
             file_target = root / target.path.lstrip('/')
             assert file_target.is_file() or (file_target / 'index.html').is_file(), f'{path}: {link}'
 assert 'rm -rf /var/lib/reef-pi/reef-pi.db' not in (root / 'guides/troubleshooting/index.html').read_text()
-print('Release navigation, historical aliases, package/API and safety guidance checks passed')
+quickstart = root / 'guides/quickstart/index.html'
+assert quickstart.is_file(), 'Missing RC1 UI quick-start'
+quick = quickstart.read_text()
+for text in ('Reef Tank', 'not included in RC1', 'Reset dashboard config', 'does not reset the server-saved chart grid', 'Unassigned (Blank)', 'Earlier development screenshots', 'Equipment', 'Temperatures', 'Lights', 'Dosers', 'pH', 'Camera', 'libcamera-jpeg', 'ATO'):
+    assert text.lower() in quick.lower(), text
+for link in Page(quickstart).links:
+    target = urlsplit(link)
+    if not target.scheme and not target.netloc and target.path.startswith('/'):
+        file = root / target.path.lstrip('/')
+        assert file.is_file() or (file / 'index.html').is_file(), f'quickstart: {link}'
+    if target.path.endswith('.png'):
+        assert target.path.startswith('/reef-pi/reef-pi/blob/7.0-rc1/docs/guides/'), link
+assert '/guides/quickstart/' in Page(root / 'index.html').links
+assert '/guides/quickstart/' in Page(root / 'es-es/index.html').links
+print('Release navigation, historical aliases, package/API, safety and UI guidance checks passed')

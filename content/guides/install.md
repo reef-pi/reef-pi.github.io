@@ -62,6 +62,6 @@ sudo systemctl status reef-pi.service
 sudo journalctl -u reef-pi.service -n 50 --no-pager
 ```
 
-Open the controller's local network address in a browser. Use the configured listen address/port (check the service logs if uncertain). Change default application credentials immediately; do not expose reef-pi directly to the public internet. Check that the configured controller name, system time and enabled modules are right before wiring outputs. The [build guides](/guides/intro/) include physical build examples, many from earlier versions.
+Open the controller's local network address in a browser. Use the configured listen address/port (check the service logs if uncertain). Change default application credentials immediately; do not expose reef-pi directly to the public internet. Check the controller settings, system time and enabled modules before wiring outputs. Follow the [7.0 RC1 UI quick-start](/guides/quickstart/) to configure them and understand the candidate’s branding limitations. The [build guides](/guides/intro/) include physical build examples, many from earlier versions.
 
 Validate timers, sensors, output OFF state, fault behavior and restart behavior with safe dummy loads before connecting anything that can affect livestock. See [safety and bench validation](/additional-documentation/safety/), [automation and ATO](/guides/automation/), and [troubleshooting](/guides/troubleshooting/).
