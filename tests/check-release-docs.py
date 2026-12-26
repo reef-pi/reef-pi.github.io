@@ -44,4 +44,20 @@ assert '/assets/api.html' in api
 install = (root / paths[2]).read_text()
 for suffix in ('pi0.deb', 'pi3.deb', 'piarm64.deb', 'x86.deb', 'SHA256SUMS'):
     assert suffix in install, suffix
-print('Release navigation, historical aliases, package names and API checks passed')
+for path, fragments in {
+    'guides/automation/index.html': ['One-shot pump timeout', 'Zero disables', 'independent', 'no-op', 'not a rollback'],
+    'additional-documentation/safety/index.html': ['low-voltage', 'independent', '7.0 RC1'],
+    'guides/troubleshooting/index.html': ['reef-pi -version', 'reef-pi db', 'backup'],
+    'additional-documentation/backup/index.html': ['Download', 'restore', 'spare'],
+}.items():
+    file = root / path
+    assert file.is_file(), f'Missing safety/automation route: {path}'
+    for fragment in fragments:
+        assert fragment.lower() in file.read_text().lower(), f'{path}: {fragment}'
+    for link in Page(file).links:
+        target = urlsplit(link)
+        if not target.scheme and not target.netloc and target.path.startswith('/'):
+            file_target = root / target.path.lstrip('/')
+            assert file_target.is_file() or (file_target / 'index.html').is_file(), f'{path}: {link}'
+assert 'rm -rf /var/lib/reef-pi/reef-pi.db' not in (root / 'guides/troubleshooting/index.html').read_text()
+print('Release navigation, historical aliases, package/API and safety guidance checks passed')

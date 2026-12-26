@@ -13,7 +13,7 @@ weight: 2
 
 - Arrange independent aquarium care. Disconnect or isolate actuators on the test controller; stopping an application does not itself prove that physical equipment is OFF.
 - Record the installed package and OS architecture with `dpkg-query -W reef-pi` and `dpkg --print-architecture`. Record custom service overrides, network settings and peripherals.
-- On a spare controller, stop reef-pi before copying its database. RC1's packaged service reads `/etc/reef-pi/config.yaml`, which defaults to database `/var/lib/reef-pi/reef-pi.db`. Verify your actual paths and any overrides first. Preserve the configuration and entire data directory securely, with restrictive permissions; the database may contain credentials.
+- On a spare controller, stop reef-pi before copying its database. RC1's packaged service reads `/etc/reef-pi/config.yaml`, which defaults to database `/var/lib/reef-pi/reef-pi.db`. Verify your actual paths and any overrides first. Preserve the configuration and entire data directory securely, with restrictive permissions; the database may contain credentials. Follow the [backup guide](/additional-documentation/backup/).
 - Keep the original working boot media intact or make and verify an offline image of it. Rehearse restoring that image on spare media. The original boot media and a verified image are safer rollback options than attempting an in-place package downgrade after migration.
 - Do not change major Raspberry Pi OS version and reef-pi version in the same experiment.
 
