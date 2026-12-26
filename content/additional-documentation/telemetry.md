@@ -2,78 +2,93 @@
 author: "Ranjib Dey"
 date: 2017-07-21
 linktitle: Telemetry
-title: Telemetry
+title: Telemetry, metrics and alerts
 highlight: true
 weight: 5
 aliases:
 - /build-guides/telemetry/
 keywords:
 - reef-pi
-- reef tank
 - controller
 - raspberry pi
-- coral
+- prometheus
+- mqtt
 ---
 
-**Historical guide:** Screenshots and some settings below reflect older releases. Consult your installed controller and its release notes for version-specific capabilities.
+This page describes the published [7.0 RC1](https://github.com/reef-pi/reef-pi/releases/tag/7.0-rc1). Some later builds may change the configuration interface. Telemetry helps observe behavior and diagnose problems: a chart or alert is not a physical safety interlock. See the [bench safety guide](/additional-documentation/safety/).
 
-Telemetry features in reef-pi allow users to capture, visualize and alert on sensor or controller health data. Telemetry functionality help in avoiding tank accidents due to equipment failure (such as a bad heater cooking up a reef tank) or to understand long-term trends in tank parameters. This guide will walk through the basic telemetry features and how to configure them. This guide assumes you have a running reef-pi controller already. Follow the [general guides](/guides/) first  if you do not have a working reef-pi installation.
+## Enable Prometheus and verify the scrape route
 
-### Sending telemetry data to adafruit.io
+The RC1 **Configuration → Settings → Advanced → Enable Prometheus** checkbox controls the stored `prometheus` setting, which is off by default. Select Update, then reload from Configuration → Admin on your isolated test controller. The HTTP handler and metric emitter register based on settings at startup.
 
-reef-pi allows emitting telemetry data to adafruit.io. The data can be used to visualize trends for longer periods (a month or two) over the internet (i.e. even outside home wifi where reef-pi UI is not accessible). Unlike the built-in dashboard, this data is persistent and does not go away when the controller is powered off. Following are the steps to setup Adafruit.io integration:
+In RC1, `/x/metrics` is **not authenticated** by the session middleware when enabled. It exposes sensor/usage names and data, host and Go process metrics to clients that can reach the controller. Restrict the controller and scraper to a trusted private network with enforced access controls; do not forward that route (or the UI/API) directly to the public internet.
 
-1. Visit [Adafruit.io](https://io.adafruit.com/) and sign up for an account.
-![aio-main](/img/telemetry/aio-main.png)
+From an authorized machine on the trusted network, substitute the actual local controller URL in this read-only check:
 
-2. Once you have an account, click on **View AIO Key** link on left panel to obtain your username and AIO Key
-![aio-main](/img/telemetry/aio-main.png)
+```sh
+curl --fail --show-error http://controller.local/x/metrics
+```
 
-3. Next, enable telemetry in reef-pi under Configuration -> Telemetry tab. Select the **Enable** checkbox and specify adafruit.io username and AIO key. Click on update. And reload reef-pi.
-![telemtry-aio](/img/telemetry/telemetry-aio.png)
+For an authenticated settings diagnosis, sign in to the controller normally and inspect only the needed flags using a same-origin browser console (on the controller page, not a third-party website):
 
+```js
+const response = await fetch('/api/settings', { credentials: 'same-origin' })
+if (!response.ok) throw new Error(`Settings HTTP ${response.status}`)
+const settings = await response.json()
+console.log({ prometheus: settings.prometheus, pprof: settings.pprof })
+```
 
-4. After reload, reef-pi will start sending telemetry data to adafruit.io. reef-pi will automatically create specific feeds for temperature, equipment etc. Note, adafruit.io free accounts have feed number restrictions, other than per minute data limits. If you are building an all in one reef-pi controller and don't have aio plus subscription, do not enable adafruit io integration or use a separate controller for power bar and lighting (and disable adafruit.io integration), that should significantly reduce the number of feeds required and data emitted from the sensor only controller.
+If the route returns 404, verify exact version, the actual stored setting, and whether a reload completed. A different status, unexpected HTML or unreachable server needs separate diagnosis. Do not edit the raw database or post all telemetry settings; the API can contain private credentials. See [settings UI](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/front-end/src/configuration/settings.jsx), [settings defaults](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/controller/settings/settings.go) and [HTTP route registration](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/controller/daemon/api.go).
 
-5. Once data is available on adafruit.io website under individual feeds, you can build dashboards for your reef tank.
+A minimal example Prometheus scrape job for one lab controller on a protected network (replace hostname/port and scheme to match the real installation):
 
-![telemetry-aio-dash](/img/telemetry/aio-dash.png)
+```yaml
+scrape_configs:
+  - job_name: reef-pi
+    metrics_path: /x/metrics
+    scrape_interval: 15s
+    static_configs:
+      - targets: ['controller.local:80']
+        labels:
+          controller: bench-example
+```
 
+Validate the configuration with `promtool check config` against your Prometheus configuration file before loading it, and inspect Prometheus Targets. For secure configured HTTPS use the corresponding scheme and trust configuration, not disabled certificate checks. See [Prometheus configuration reference](https://prometheus.io/docs/prometheus/latest/configuration/configuration/). A separate local Node Exporter job is useful for CPU utilization, memory, filesystem and network metrics; it is not part of reef-pi itself.
 
-### Setting up email alerts
+## Metric names and interpretation
 
-Email alerts are useful when certain sensor data or controller health parameter (such as cpu and memory) goes out of normal range. Email notifications are enabled from Configuration -> Telemetry
+RC1's [telemetry implementation](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/controller/telemetry/telemetry.go) lowercases module and item names, joins them with an underscore and replaces other characters with underscores. Metrics are created as gauges when first emitted. Example names:
 
-1. Enable notification under Configuration -> Telemetry tab. Select **Enable email notification** checkbox.
-![notification-enable](/img/telemetry/email-enable.png)
+| Metric | Meaning |
+| --- | --- |
+| `system_load5` | Five-minute system load average (not a CPU utilization percent) |
+| `system_mem_used` | Used memory percentage |
+| `system_cpu_temp` | CPU temperature °C when the thermal file can be read |
+| `system_under_voltage` | Under-voltage indication from Pi throttle flags; a zero value is not proof of adequate voltage if reading flags fails. Check logs and the power supply independently. |
+| `equipment_bench_indicator_state` | Reported equipment state |
+| `inlet_float_switch_state` | Reported raw logical inlet state |
+| `ato_refill_state` / `ato_refill_usage` | ATO reading / reported recent hourly usage |
+| `water_reading` / `water_heater` / `water_cooler` | Reading and reported usage for a temperature controller named Water; units follow its configured scale/usage |
+| `ph_water`, `doser_bench_usage`, `lightname_channelname` | Example module outputs (names depend on configuration) |
 
-2. Once selected, email settings related fields will appear. Specify email server and username details. Click on the **Update** button.
+Inspect actual metric names and units on your own test instance. Choose names that remain distinct after sanitization. Some metrics exist only after their subsystem runs successfully. For the optional health capability, RC1 samples load/memory/CPU temperature every minute and reads `/sys/class/thermal/thermal_zone0/temp`; a failed sensor read does not emit a fresh CPU temperature gauge. See [health producer](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/controller/telemetry/health.go) and [metric naming](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/docs/telemetry-metrics.md).
 
-3. By default, reef-pi will show gmail specific details. If you are a gmail user, you can obtain a password [here](https://security.google.com/settings/security/apppasswords). reef-pi also limits the number of alerts of individual types to a certain value (by default it is set to 10). Users can update this value as well.
-![notification-enable](/img/telemetry/email-settings.png)
+### Scrape availability is not producer freshness
 
+`up{job="reef-pi"} == 1` means Prometheus successfully scraped the endpoint, not that a sensor was read recently or the measured hardware state is safe. RC1 gauges retain the last value and do not attach a producer-event timestamp on each emission. A successful scrape of an old gauge can appear current. A constant physical state also legitimately produces unchanged values. Prometheus `timestamp()` on such samples does not tell you when the original device reading occurred.
 
-3. That's it. reef-pi is now configured to send email alerts. You can use individual module specific tabs (such as temperature or ato) to specify individual alert thresholds. Note: if alert is disabled from configuration tab, then reef-pi will not dispatch alert, even if alert thresholds are configured at individual modules or tabs.
+Track producer freshness separately using available timestamped history, source logs/status, expected sampling intervals, independent measurements and explicit fault/missing-reading tests. Configure alerts for missing/stale evidence rather than assuming a retained value is safe. For standalone inlets, the [RC1 sampler](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/controller/device_manager/device_manager.go) checks every second but publishes on change (and initially); failed MQTT publishes retry after five seconds. ATO readings have their own check cadence, and raw inlet and ATO series are distinct.
 
+## MQTT, cloud telemetry and notifications
 
-### Built-in dashboard
+In Configuration → Telemetry, configure only the integrations you intend to use. MQTT publishes to a broker with a configurable prefix, client ID, topic QoS and retained flag; use unique client IDs/prefixes for multiple controllers. Example topic with default prefix: `reef-pi/inlet_float_switch_state`. Retention helps new subscribers see the last state but does not prove fresh data. Test through an authorized local broker and do not expose it publicly. RC1's [MQTT client](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/controller/telemetry/mqtt.go) does not verify broker TLS certificates, so do not rely on its TLS configuration as protection over an untrusted network. Restrict it to controlled private connectivity.
 
-reef-pi comes with its own built-in dashboard that charts past seven days of telemetry data and few other relevant information. This data is transient and is lost everytime reef-pi is restarted. The dashboard reconfigures itself automatically based on the capabilities enabled (Configuration -> Settings -> Capabilities). Inside reef-pi dashboard feature itself modeled as a capability, and can be enabled or disabled from the configuration tab. Following is a brief overview of the charts provided in the dashboard and what they reflect:
+Adafruit IO and email notification settings also live in the telemetry section. Use dedicated least-privilege credentials, valid alert recipients and private data policies. Sending cloud telemetry or email transfers data outside the controller; leave integrations disabled unless you deliberately need them. Verify actual alert receipt on a safe test fixture. Health-check notification thresholds include CPU load, memory and optional CPU temperature/status reporting, while module-specific alerts must be configured separately. See [health implementation](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/controller/telemetry/health.go).
 
-1. **Equipment**: The equipment chart is a [bar chart](https://en.wikipedia.org/wiki/Bar_chart) where each vertical bar represents an individual equipment and the color of the bar indicates whether the equipment is on (green color) or off (gray).
-![equipment-chart](/img/telemetry/equipment-chart.png)
+## Go runtime profiling
 
-2. **Temperature**: There are two temperature chart in the dashboard. First one shows past 180 readings and the second one shows hourly usage of temperature control device (heater and cooler) for past seven days along with average temperature. If temperature controller is configured to check sensor after every one minute, the first chart will show last three hours temperature. Temperature charts help us understand temperature fluctuation in the tank as well as how efficient heater cooler device to adjust tank temperature.
-Temperature readings chart:
-![temperature reading](/img/telemetry/temperature-chart.png)
-Temperature controller equipment usage chart:
-![temperature usage](/img/telemetry/temperature-usage.png)
+RC1's **Configuration → Settings → Advanced → Enable profiling** is off by default. When enabled and the service restarted, the system subsystem registers `/debug/pprof/` and selected profile, trace, symbol and command-line handlers within the authenticated API router. These can reveal internal process information and add load. Keep profiling disabled during ordinary operation. Use only on an isolated development or test controller via an authenticated private session. Select one short bounded profile where appropriate, compare resource metrics against baseline, and disable profiling after the diagnostic run. A successful HTML response alone does not prove the profile route was enabled (an otherwise unmatched UI route can return the app shell). Inspect content and route behavior.
 
-3. **ATO**: The ato chart shows hourly ato pump usage, where the usage metric stands for the total number of seconds ato pump was turned on. ATO chart can be used to understand the evaporation rate and ATO pumps capability to how quickly it can adjust the water level.
-![ato chart](/img/telemetry/ato-chart.png)
+The [system API implementation](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/controller/modules/system/api.go) and [daemon routing](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/controller/daemon/api.go) establish these boundaries. Neither built-in profiling nor a successful scrape establishes the absence of leaks, runaway goroutines or safe hardware shutdown; use sustained load tests and independent physical checks for that.
 
-4. **Lighting**: The lighting charts are made of one chart for each light. Each chart has one line per channel lighting values. For fixed value lighting (i.e. lights that are not under day-light cycle or **auto** mode), these charts are not useful.
-![light chart](/img/telemetry/light-chart.png)
-
-5. **Controller health**: This chart shows past seven days CPU and Memory usage of the controller. We recommend to run reef-pi under 1/3rd of the CPU/Memory usage. i.e. For Raspberry Pi 3 based controller normal CPU usage should not go above 0.3 and normal Memory usage should not go above 300 MB. This gives enough room for scenarios when the controller has to work harder, even with double workload, it will have 1/3rd of spare cpu/memory. Usually CPU and memory is usage increases with individual subsystem being enabled, higher number of equipment being controlled or higher frequency of sensor checks.
-![health chart](/img/telemetry/health-chart.png)
+See [troubleshooting](/guides/troubleshooting/) and the [version-matched API](/additional-documentation/open-api/) for read-only diagnosis.
