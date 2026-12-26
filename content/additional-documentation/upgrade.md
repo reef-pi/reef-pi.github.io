@@ -2,43 +2,41 @@
 author: "Ranjib Dey"
 date: 2017-07-21
 linktitle: upgrade
-title: Upgrade
+title: Upgrade and rollback
 highlight: true
 weight: 2
-keywords:
-- reef-pi
-- reef tank
-- controller
-- raspberry pi
-- coral
 ---
 
-- A running reef-pi controller version is always visible from the dashboard footer.
+## Before upgrading
 
-![reef-pi version](/img/upgrade/version.png)
+[7.0 RC1](https://github.com/reef-pi/reef-pi/releases/tag/7.0-rc1) is for bench evaluation. Keep your working aquarium controller on its known-good release until you have proven the upgrade and rollback on spare hardware. The published RC1 tests did not exercise a live 6.0-to-7.0 upgrade or unattended physical top-off.
 
-- Determine appropriate reef-pi version based on raspberry pi (3 or zero) from the [release](https://github.com/reef-pi/reef-pi/releases/) page. Choose latest release if you are unsure. For this documentation we'll use 1.0 release version on pi zero.
+- Arrange independent aquarium care. Disconnect or isolate actuators on the test controller; stopping an application does not itself prove that physical equipment is OFF.
+- Record the installed package and OS architecture with `dpkg-query -W reef-pi` and `dpkg --print-architecture`. Record custom service overrides, network settings and peripherals.
+- On a spare controller, stop reef-pi before copying its database. RC1's packaged service reads `/etc/reef-pi/config.yaml`, which defaults to database `/var/lib/reef-pi/reef-pi.db`. Verify your actual paths and any overrides first. Preserve the configuration and entire data directory securely, with restrictive permissions; the database may contain credentials.
+- Keep the original working boot media intact or make and verify an offline image of it. Rehearse restoring that image on spare media. The original boot media and a verified image are safer rollback options than attempting an in-place package downgrade after migration.
+- Do not change major Raspberry Pi OS version and reef-pi version in the same experiment.
 
-- Open a terminal window using the ssh software of your choices.  SSH into your raspberry pi, then login into reef-pi and upgrade by entering the following commands in the terminal window
+## Rehearse the upgrade on a spare controller
 
-- Download the release package on reef-pi (remember to use the correct pi-x.x package number)
-```
-wget -c https://github.com/reef-pi/reef-pi/releases/download/0.5/reef-pi-1.0-pi0.deb
-```
+1. Start the spare with a copy of the previous controller's configuration and data; keep hardware outputs safely isolated. Test the original version first.
+2. Select and verify the candidate package for the spare's installed architecture using the [installation and download guide](/guides/install/).
+3. Stop the service, confirm the test outputs are safe, and install the verified local Debian package using the guide. Package scripts may start the service during installation; the spare must remain isolated.
+4. Confirm service health and the installed version:
 
-- Install the downloaded reef-pi version
-```
-sudo dpkg -i reef-pi-1.0-pi0.deb
-```
-
-- Check reef-pi is running successfully using
-```
+```sh
+dpkg-query -W reef-pi
 sudo systemctl status reef-pi.service
+sudo journalctl -u reef-pi.service -n 100 --no-pager
 ```
 
+The candidate's Debian version is `7.0~rc1` (Git tag `7.0-rc1`), which sorts after `6.0` and before final `7.0`. If a custom build sorts higher, do not force a downgrade. Investigate version ordering first.
 
-- NOTE: If using wifi change go to the configuration tab and change interface setting to wlan0
+5. Refresh the browser (including cached assets). Verify saved equipment, connector assignments, timer schedules, macros, sensors, calibration, alerts, dashboard, and telemetry. Test output shutdown and restart with independent measurements on inert loads, including failure and timeout cases.
+6. If a check fails, stop the candidate and record the version, board, OS, redacted logs and exact reproduction. Do not reconnect live equipment.
 
-- Or you can use the procedure listed here: http://reef-pi.github.io/additional-documentation/development
+## Rollback
 
-- Clear browser cache to reload the new UI
+Power off the spare safely, replace its candidate boot media with the known-good original or verified offline image, and boot with outputs still disconnected. Confirm the original service, database and settings work, then repeat the relevant physical safety checks. Never open a migrated database with an older version merely because a package downgrade succeeds. Retain the failed candidate data for debugging, separately and securely.
+
+Report findings on the [reef-pi issue tracker](https://github.com/reef-pi/reef-pi/issues). Do not post private backups, passwords or network credentials.

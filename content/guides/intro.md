@@ -27,9 +27,9 @@ Individual reef-pi build guides provide links to purchase required components. O
 
 During the actual build process, follow the module specific build guide. Refer to the [circuit guide](/guides/electronics) for wiring specific instructions. This is the most exciting part of the build. Make sure you have all required tools (e.g. soldering iron, drill kit etc) beforehand. There are few existing reef-pi build threads in reef2reef that users can refer to for getting locality specific supply chain information or alternatives.
 
-Following is a list of introductory guides on how to build reef-pi controller. Start with the [first guide](https://learn.adafruit.com/reef-pi-installation-and-configuration) that covers software installation & configuration and then use the individual feature specific guides to build your physical controller. Some of the features such as [Auto Top Off](https://learn.adafruit.com/reef-pi-water-level-controller) or [Temperature controller](https://learn.adafruit.com/reef-pi-guide-3-temperature-controller) relies on other features, like [Power controller](https://learn.adafruit.com/reef-pi-power-controller).
+Following is a list of introductory guides on how to build reef-pi controller. Start with the [first guide](/guides/install/) that covers software installation & configuration and then use the individual feature specific guides to build your physical controller. Some of the features such as [Auto Top Off](https://learn.adafruit.com/reef-pi-water-level-controller) or [Temperature controller](https://learn.adafruit.com/reef-pi-guide-3-temperature-controller) relies on other features, like [Power controller](https://learn.adafruit.com/reef-pi-power-controller).
 
-  - [Software installation & configuration](https://learn.adafruit.com/reef-pi-installation-and-configuration)
+  - [Software installation & configuration](/guides/install/)
   - [Power controller](https://learn.adafruit.com/reef-pi-power-controller)
   - [Temperature controller](https://learn.adafruit.com/reef-pi-guide-3-temperature-controller)
   - [Auto Top Off]( https://learn.adafruit.com/reef-pi-water-level-controller)
@@ -49,5 +49,5 @@ Once tested, secure your circuit and all electronics component in a suitable hou
 
 ### Maintainence and other operations
 
-reef-pi runs on Raspberry Pi, which uses Linux operating systems. Just like reef-pi Linux is also under active development, and we recommend users to update their Linux/Raspbian installation quarterly and do a full OS upgrade (new version of Raspbian or Noobs, whatever you are going for) after every two years at least. reef-pi major releases happen every year near Thanksgiving, we strongly recommend you to consider upgrading your reef-pi software during this time. Smaller releases happen every quarter to sometimes after every two weeks (bug fixes, experimental features etc.. we are big on developing small steps and releasing frequently).
+Keep Raspberry Pi OS security updates current and plan major OS changes separately from reef-pi upgrades. Check the [release notes](https://github.com/reef-pi/reef-pi/releases/) and rehearse the [upgrade and rollback procedure](/additional-documentation/upgrade/) on a spare controller.
 Other than updating/upgrading your build software, you may need to do some troubleshooting when you encounter any hardware failure or software bug or during the update/upgrade process of software or hardware. We have [a dedicated guide on troubleshooting](/guides/troubleshooting) that covers most frequently encountered problems. For general build and reefing related help use reef2reef. We also encourage you to start a build thread in reef2reef if possible, so that others can learn from your experience as well.

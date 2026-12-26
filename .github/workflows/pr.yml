@@ -17,3 +17,5 @@ jobs:
           git clone -b 1.1 --depth 1 https://github.com/nurlansu/hugo-sustain.git themes/hugo-sustain
       - name: Build
         run: hugo --minify
+      - name: Release documentation navigation
+        run: python3 tests/check-release-docs.py public
