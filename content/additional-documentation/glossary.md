@@ -56,7 +56,7 @@ A multi-socketed component used to create and test circuitry used for reef-pi bu
 
 #### Build Guides
 
-Reef-pi specific guides that describe the components needs and the steps used to create a power controller, ATO, LED Controller (named LED Lighting), Temperature Controller, Dosing Controller, All-in-one Controller, etc. The page is located at https://reef-pi.github.io/build-guides/.
+Reef-pi specific guides that describe the components needs and the steps used to create a power controller, ATO, LED Controller (named LED Lighting), Temperature Controller, Dosing Controller, All-in-one Controller, etc. The page is located at https://reef-pi.github.io/guides/.
 
 #### Commit
 

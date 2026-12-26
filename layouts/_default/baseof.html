@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="author" content="{{ .Site.Params.Author }}">
-    <link rel="shortcut icon" type="image/x-icon" href="{{ .Site.BaseURL }}img/favicon.ico">
+    <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
     <title>{{ if .IsHome }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ end }}{{ .Site.Title }}</title>
     <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsPage }}{{ .Summary }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
@@ -30,7 +30,11 @@
   </head>
   <body>
     <div id="content">
-      {{- block "main" . }}{{- end }}
+      <a class="skip-link" href="#main-content">{{ if eq .Language.Lang "es-es" }}Saltar al contenido{{ else }}Skip to content{{ end }}</a>
+      {{ partial "header" . }}
+      <main id="main-content" tabindex="-1">
+        {{- block "main" . }}{{- end }}
+      </main>
     </div>
     <!-- Footer -->
     {{ partial "footer" . }}
