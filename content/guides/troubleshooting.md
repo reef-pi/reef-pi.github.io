@@ -5,6 +5,8 @@ linktitle: Troubleshooting
 title: Troubleshooting
 highlight: true
 weight: 12
+aliases:
+- /additional-documentation/troubleshooting/
 keywords:
 - reef-pi
 - reef tank

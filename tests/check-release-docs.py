@@ -100,4 +100,8 @@ for route, english, phrase in [
     assert translation.is_file(), route
     assert '/' + english + '/' in Page(translation).links, route
     assert phrase in translation.read_text().lower(), route
+# The web UI's fatal error screen links the old troubleshooting address.
+old_trouble = root / 'additional-documentation/troubleshooting/index.html'
+assert old_trouble.is_file(), 'Missing alias for /additional-documentation/troubleshooting/'
+assert 'https://reef-pi.github.io/guides/troubleshooting/' in Page(old_trouble).links
 print('Release navigation, package/API, safety, UI, drivers, observability and Spanish summary checks passed')
