@@ -1,0 +1,127 @@
+<!doctype html><html lang=en-us><head><meta charset=utf-8><meta http-equiv=x-ua-compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1"><meta name=author content="Ranjib Dey"><link rel=icon href=https://reef-pi.github.io/img/favicon.ico sizes="16x16 32x32 48x48"><link rel=icon type=image/svg+xml href=https://reef-pi.github.io/img/reef-pi-icon.svg><link rel=apple-touch-icon href=https://reef-pi.github.io/img/apple-touch-icon.png><title>reef-pi Guide 5: Light controller | reef-pi - An opensource reef tank controller based on Raspberry Pi</title><meta name=description content="Guide 5 of 7, refreshed for reef-pi 7.0. Screenshots come from 7.0 development builds, so RC1 can differ in small details. Hardware photos and diagrams are from the original Adafruit Learn guide. Read safety and bench validation before connecting equipment.
+ Overview Welcome to the fifth guide in the reef-pi series.
+In this guide, we&rsquo;ll use reef-pi to automate a reef aquarium lighting. This guide assumes you have read through the first guide in this series."><link href=https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css rel=stylesheet integrity=sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl crossorigin=anonymous><link rel="preload stylesheet" href=/css/main.min.css as=style><link rel=stylesheet type=text/css href=https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css><link rel=stylesheet href=/css/img.css><link rel=stylesheet href=/css/brand.css></head><body><div id=content><a class=skip-link href=#main-content>Skip to content</a><header class="container mb-3"><nav class="navbar navbar-expand-lg" aria-label="Main navigation"><div class=container-fluid><a class="navbar-brand d-flex align-items-center" href=/><img src=https://reef-pi.github.io/img/reef-pi-mark.svg width=48 height=48 alt class=me-2>
+<span class="h3 mb-0">reef-pi</span></a>
+<button class=navbar-toggler type=button data-bs-toggle=collapse data-bs-target=#navbar aria-controls=navbar aria-label="Toggle navigation" aria-expanded=false>
+<i class="fa fa-bars" aria-hidden=true></i></button><div id=navbar class="collapse navbar-collapse"><ul class="navbar-nav ms-auto mb-2 mb-lg-0"><li class=nav-item><a class=nav-link href=/guides/>GUIDES</a></li><li class=nav-item><a class=nav-link href=/additional-documentation/>ADDITIONAL DOCUMENTATION</a></li></ul></div></div></nav></header><main id=main-content tabindex=-1><div class=container><h1 class=mt-3>reef-pi Guide 5: Light controller</h1><div class="blog-title my-4"><div></div></div><div class=panel><div class=panel-body><div class=blogpost><blockquote><p>Guide 5 of 7, refreshed for reef-pi 7.0. Screenshots come from 7.0 development builds, so RC1 can differ in small details. Hardware photos and diagrams are from the original <a href=https://learn.adafruit.com/reef-pi-lighting-controller>Adafruit Learn guide</a>. Read <a href=/additional-documentation/safety/>safety and bench validation</a> before connecting equipment.</p></blockquote><h2 id=overview>Overview</h2><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/063/967/medium800/adafruit_products_0B9F2045-66DA-4C70-A7F5-7027B7352A15.jpeg?1540180530 alt="Light controller"></p><p>Welcome to the fifth guide in the reef-pi series.</p><p>In this guide, we&rsquo;ll use reef-pi to automate a reef aquarium lighting. This guide assumes you have read
+through <a href=/guides/setup/>the first guide</a> in this
+series.</p><p>Lighting is one of the most critical aspects of reef keeping. Corals feed on light. Although corals are
+animals (thus they cannot do photosynthesis), they have zooxanthellae (a type of algae) in their tissue
+that forms a symbiotic relationship with them. The algae provide nutrition to the host coral via
+photosynthesis, while the corals provide the entire habitat for the algae. Tropical corals can survive
+solely on photosynthesis, though they can also do filter feeding from the water column.</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/062/600/medium800/adafruit_products_acanthastrea_lordhowensis.jpg?1538030619 alt="Acanthastrea lordhowensis coral"></p><p>Light controllers in reef keeping are used to mimic natural reef environment. We&rsquo;ll be using reef-pi to
+automate the dawn to dusk daylight cycle. Light controllers are also used during the introduction of
+new corals in the aquarium. Corals are very sensitive to changes in general, and when new coral is
+introduced in reef aquariums, it is helpful to set up proper light acclimation where light intensity is
+slowly ramped up to target levels, to reduce the new coral&rsquo;s stress and increase the chance of survival
+and reduce accidental bleaching.</p><p>Sometimes, moonlight or UV lights are used to simulate the lunar cycle. Coral spawning (sexual
+reproduction of corals by releasing spores) is closely linked with the lunar cycle. Corals contain
+fluorescent pigments which glow under UV lights. Oftentimes, reef keepers will use UV lights for their
+viewing pleasure, outside the daylight cycle time.</p><p>In the reef aquarium, lighting requires a light source of a specific wavelength (around 460 nm) and
+intensity (50-200 PAR). Typically reef aquariums require 3-5 watts of light per gallon. There are a
+number of popular LED lights available for reef aquariums. It is also possible to build a light from
+scratch using appropriately chosen diodes (generally Cree or Luxeon). In this guide, we&rsquo;ll build a
+controller for one of the popular LED lights, Kessil, as the main light and an actinic LED strip for
+moonlight. Although the example circuits are for these specific lights, they should be fairly useful for
+a host of other commercially available light controls.</p><p>Due to the various requirements of light controls and diverse nature of LED lights, reef-pi&rsquo;s light
+control features are extensive compared to other reef-pi modules. To explore reef-pi light control
+features, we&rsquo;ll build a dedicated light controller as part of this guide. This controller will automate
+three Kessil lights (A80, A160, A360) as the main light source for the reef aquariums and a single
+moonlight strip from TrueLumen, which is mostly used for viewing pleasure, during night time when the
+main light (Kessil) is off. This build is very much customized for my tanks, as shown below, but the
+technique should be fairly applicable to most other reef tank setups.</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/063/966/medium800/adafruit_products_BEF6A61D-B799-4CCC-ADAC-B982023B7EFF.jpeg?1540180512 alt="The author&rsquo;s tank lighting"></p><h2 id=parts>Parts</h2><p>For one part of the build, we&rsquo;ll extend our previous reef-pi build to control Kessil lights (A360, A80
+or A160). Kessil allows controlling the spectrum and intensity of the light using 10V pulse width
+modulation (PWM). We&rsquo;ll use the Raspberry Pi&rsquo;s hardware timers as a 3.3V PWM source which will then be
+converted to a 10V PWM using an NPN transistor. We&rsquo;ll use a couple of LM2596 modules to generate 5V (for
+Raspberry Pi) and 10V (for NPN transistor source) power sources from a single 12V power source.</p><p>For the other build, we&rsquo;ll aim to control multiple Kessil lights as well as a moonlight from Coralife.
+We&rsquo;ll need 7 (3x2 +1) PWM channels for this build. We&rsquo;ll use a new Pi Zero along with the Adafruit
+PCA9685 breakout board (since the Raspberry Pi has only two hardware based PWM channels, while the
+PCA9685 has 16 PWM channels).</p><p>This parts list does not include the actual lights (Kessil or Coralife).</p><ul><li>8 x <a href=https://www.adafruit.com/product/756>NPN Transistor</a>: common NPN transistor</li><li>8 x <a href=https://www.adafruit.com/product/2784>10K resistor</a></li><li>8 x <a href=https://www.adafruit.com/product/2782>1K Resistor</a></li><li>1 x <a href=https://www.adafruit.com/product/815>PCA9685 Breakout board</a>: 16 channel PWM</li><li>1 x <a href=https://www.adafruit.com/product/3400>Raspberry Pi Zero W</a></li><li>1 x <a href=https://www.adafruit.com/product/1609>Perma Proto board</a></li><li>1 x <a href=https://www.adafruit.com/product/1214>Small mint tin size Perma Proto Board</a></li><li>1 x <a href=https://www.amazon.com/dp/B0723DW8JM/>Enclosure</a>: enclosure for the circuit</li><li>1 x <a href=https://www.amazon.com/dp/B01LSETT30>Power adapter</a>: 12V 2A regulated power supply</li><li>1 x <a href=https://www.adafruit.com/product/917>Switch</a>: SPDT switch to turn power down or up</li><li>1 x <a href=https://www.adafruit.com/product/355>Power MOSFET</a>: logic level N-channel power MOSFET</li><li>1 x <a href=https://www.amazon.com//dp/B00R10DWWK>Male-male audio cable</a>: cable to connect Kessil lights with the controller</li><li>1 x <a href=https://www.adafruit.com/product/1311>22 AWG Solid core wire</a>: hook-up wire for creating jumpers</li><li>3 x <a href=https://www.adafruit.com/product/3692>3.5mm TRS jack</a>: audio jack to connect with Kessil lights</li><li>1 x <a href=https://www.adafruit.com/product/3658>Nylon standoffs</a>: to mount all electronics in the enclosure</li><li>1 x <a href=https://www.adafruit.com/product/3310>Male 2.1mm barrel jack</a>: barrel connector to power the actinic LED strip</li><li>1 x <a href=https://www.amazon.com/dp/B073TS9H3S/>Female panel mount barrel jack</a>: for the main controller power source</li><li>2 x <a href="https://www.amazon.com/dp/B07VVXF7YX?th=1">LM2596 Buck Converter</a></li></ul><h2 id=circuit-construction>Circuit Construction</h2><p>A light in reef-pi is composed of one or more channels. Each channel is controlled by a jack, a type of
+connector (similar to outlets or inlets) that represents a DC current source with PWM capability. The
+lighting circuit in reef-pi determines how many jacks are available and their supported voltage/current
+range. For our light controller, we are aiming for 3 Kessil light controls and a blue actinic LED strip
+for moonlight. Each of the Kessil light controls requires two 10V PWM control signals and the blue
+actinic LED strip will require one more, which makes our total number of required jacks at 7.</p><p>We&rsquo;ll be using the Adafruit PCA9685 breakout board which offers 16 channels, more than enough for our
+use. For each channel, we&rsquo;ll use a basic circuit where the 5V PWM signal will be generated by the
+PCA9685 IC and then a transistor will be used to convert that PWM signal to an appropriate voltage and
+current for the specific light. Kessil lights have dedicated 10V PWM control inputs which are different
+from the actual power source, which makes the control signal current requirement fairly low (under
+20mA). We&rsquo;ll use a common NPN transistor 2N2222A for this. There will be six total transistors to
+support all 3 Kessil lights, each with two channels. For the actinic LED strip we&rsquo;ll use a
+<a href=https://adafru.it/COz>TrueLumen actinic LED strip</a> and dim it by controlling its power source directly
+using a power MOSFET.</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/063/724/medium800/adafruit_products_Screen_Shot_2018-10-19_at_12.23.24_AM.png?1539933858 alt="Schematic of the Kessil circuit">
+<img src=https://cdn-learn.adafruit.com/assets/assets/000/063/725/medium800/adafruit_products_Screen_Shot_2018-10-19_at_12.23.42_AM.png?1539934192 alt="Schematic of the actinic circuit"></p><p>Here is an overall schematic of the wiring. We&rsquo;ll use a single 12V 2A power supply to power the entire
+project. Two LM2596 modules will be used to generate 5V (for Raspberry Pi & PCA9685 breakout board) and
+10V (for Kessil circuit) power sources from a single 12V rail. The 12V rail will be used to feed the
+actinic strip as well, connected via a 2.1mm barrel jack connector.</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/063/978/medium800/adafruit_products_Screen_Shot_2018-10-22_at_12.29.47_AM.png?1540193520 alt="Overall schematic"></p><p>Notice there are two perma proto boards used in this build. A half size perma proto board has the
+Kessil control circuit, which involves one NPN transistor for each channel, the PWM output from the
+PCA9685 IC is connected to the transistor base (green wire) with a 10K resistor in series. While the 10V
+rails are connected to the collector pin (blue wire) of the transistor with a 1K resistor in series. The
+emitter pin of the transistor is connected to GND.</p><p>The power MOSFET based control circuit for the 12V actinic LED strip is mounted on a small Mint Tin size
+perma proto board. A common N channel logic level power MOSFET is used, with the PCA9685 PWM output
+connected to the Gate pin (green wire), the Source pin connected to the -Ve end of the LED strip (blue
+wire) and the Drain pin connected to GND.</p><p>Start with preparing all the connectors. We&rsquo;ll need two barrel jack connectors, one for the incoming 12V
+2A power source and another for powering the actinic LED strip. We&rsquo;ll also use an SPDT switch for
+convenient power up or power down of the controller.</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/063/659/medium800/adafruit_products_0ADBF07E-C963-4D8E-9F38-0040634CAF46.jpeg?1539842846 alt=Connectors></p><p>Prepare three panel mount female audio jacks by soldering female jumper wires on them. We&rsquo;ll use each
+one of them to control one Kessil light. We&rsquo;ll need three such connectors for this build.</p><p>We&rsquo;ll need two LM2596 modules. For this build, I am using the LM2596 module with female jumper wires
+soldered on them directly.</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/063/938/medium800/adafruit_products_53B6931B-C86B-40D8-A77A-C47AB7C859E5.jpeg?1540111131 alt="Audio jacks">
+<img src=https://cdn-learn.adafruit.com/assets/assets/000/063/939/medium800/adafruit_products_7321BE89-5F05-4728-87AB-EFE8542B2B4A.jpeg?1540111158 alt="LM2596 modules"></p><p>Always tin the connectors and the jumper wires before soldering.</p><p>Next, build the Kessil control circuit on the half size Perma Proto Board. I have used color-coded male
+header pins and jumper wires to make it easy to understand the circuit. The green header pins represent
+the inbound 5V PWM signal from the PCA9685. They are in pairs, since each Kessil light has two
+controllable channels. The blue header pins are for 10V PWM that will be generated by the transistor.
+Each of the light control signals involves two 10V PWM channels and a GND.</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/063/940/medium800/adafruit_products_3C7C1F2D-2C40-499F-8F28-E33EFA0A16FF.jpeg?1540111184 alt="Kessil circuit"></p><p>Add NPN transistors and resistors. Then solder the jumper wires and male header pins for power rails. I
+use 22AWG solid core wires for this. The upper power rail is used for 5V and the lower power rail is
+used for 10V.</p><blockquote><p>You don&rsquo;t want to mix the upper power rail lines with the lower ones as they are at different
+voltages in this build.</p></blockquote><p>Next, build the actinic LED strip control circuit on the Mint Tin size Perma Proto Board. This board
+will also provide a 12V that is used to power the LM2596 modules. The actinic LED strip comes with bare
+wires. Connect with a 2.1 mm male barrel connector.</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/061/339/medium800/adafruit_products_CC28123F-93D9-4C3C-B836-5819198C227F.jpeg?1536544428 alt="Actinic circuit">
+<img src=https://cdn-learn.adafruit.com/assets/assets/000/063/970/medium800/adafruit_products_moonlight.jpeg?1540184223 alt="Moonlight strip"></p><h2 id=building-the-housing>Building the Housing</h2><p>Start with drilling holes for all the connectors. I prefer to mount connectors at the bottom of the
+panel. Note the barrel jack connector holes (the first two on the left) are a little bit bigger than the
+holes for 3.5mm audio jacks (right three holes).</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/063/664/medium800/adafruit_products_F1B6F87E-180C-4907-A8C7-56BE780A1C5E.jpeg?1539872881 alt="Drilled connector holes"></p><p>Drill a hole for the SPDT switch that will be mounted on the side panel and proceed to mount the
+electronics. I start with the PCA9685 breakout board. All the breakout boards, Pi and Perma Proto boards
+are mounted using nylon standoffs. I tend to place them inside the enclosure first, then mark down their
+PCB holes and then drill the enclosure on those spots to screw fit the standoffs.</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/063/667/medium800/adafruit_products_7504E543-8D66-4EA2-852F-11C07435ABA9.jpeg?1539873125 alt="Mounted PCA9685"></p><p>The LM2596, Pi and the Perma Proto boards are mounted. SPDT switch, power source and LM2596 input power
+pins are all connected.</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/063/969/medium800/adafruit_products_A8C51CD4-37A0-4EF0-993A-130F0F560EEE.jpeg?1540183979 alt="Mounted boards"></p><p>The rest of the pins are then connected with female-female jumper wires. I sometimes resize them by
+manually stripping them off and connecting dupont female connectors of the appropriate length. I also
+use color-coded heat-shrink tubes just to group similar connections. In this build, the PCA9685 PWM
+outputs are connected with jumper wires in the yellow heat-shrink tube and the 10V PWM outputs are
+grouped in the green heat-shrink tube. The blue heat shrink tube groups the i2c jumper wires (SDA, SCL)
+that connects the Raspberry Pi with the PCA9685 breakout board. Use the
+<a href=https://adafru.it/COA>Adafruit guide on PCA9685</a> to get started with this versatile chip if you are
+not familiar with it.</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/063/968/medium800/adafruit_products_5CB6FF80-4391-4755-8173-39B8FD12F528.jpeg?1540183939 alt="Wired controller"></p><p>That&rsquo;s it, our reef-pi light controller is built. Here is a side view of the controller showing the SPDT
+switch, and the bottom side view, showing all the connectors. Leftmost is the 12V 2A power input, then
+the 12V PWM power output for the actinic LED strip and then three 3.5mm audio jack connectors for Kessil
+lights, each having two 10V PWM control signals.</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/063/663/medium800/adafruit_products_8D279F2B-4C6C-4453-AF1B-1A63B9346C40.jpeg?1539872859 alt="Side view">
+<img src=https://cdn-learn.adafruit.com/assets/assets/000/063/660/medium800/adafruit_products_27EBC08A-09D6-4398-BE70-CFEED4547062.jpeg?1539842884 alt="Bottom view"></p><p>Next, we&rsquo;ll power up this build and learn how to use reef-pi software features to automate the lights.</p><h2 id=configuration--testing>Configuration & Testing</h2><p>Before powering up the entire build (the Raspberry Pi in particular), make sure the LM2596 modules are
+correctly tuned to generate exactly 5 and 10V output. Crosscheck with a multimeter that the power rails
+on the half size Perma Proto board (5V above, 10V down) as well as the mint tin size Perma Proto board
+(12V) are as expected.</p><p>Once everything is as expected, connect the Raspberry Pi power pin (Pin 2) at the end and power up
+reef-pi.</p><p>Once reef-pi is running, go to the UI and declare jacks under <strong>Configuration > Connectors</strong> to
+represent all four connectors: click <strong>Add connector</strong>, choose the type <strong>Jack</strong>, set the driver to
+<strong>pca9685</strong>, give it a name and enter its pins. There are three Kessil connectors, J1 to J3, using pins
+<code>0,1</code>, <code>2,3</code> and <code>4,5</code> respectively. I am using PCA9685 pin 12 (jack J4) to control the power MOSFET.</p><p><img src=images/configuration-testing-01-connectors-new-jack-desktop.png alt="New jack form">
+<img src=images/configuration-testing-01-connectors-new-jack-mobile.png alt="New jack form on a phone">
+<img src=images/configuration-testing-02-connectors-jacks-desktop.png alt="The declared jacks">
+<img src=images/configuration-testing-02-connectors-jacks-mobile.png alt="The declared jacks on a phone"></p><p>Next, create lights and associate the relevant jacks with the lights: open the <strong>Lights</strong> page, click
+<strong>+</strong>, enter a name and choose the jack from the <strong>Jack</strong> menu.</p><p><img src=images/configuration-testing-03-light-new-desktop.png alt="New light form">
+<img src=images/configuration-testing-03-light-new-mobile.png alt="New light form on a phone"></p><p>Next, create four lights to test all the connectors. I am declaring my three Kessil lights and the
+moonlight, for example.</p><p><img src=images/configuration-testing-04-lights-list-desktop.png alt="The four lights">
+<img src=images/configuration-testing-04-lights-list-mobile.png alt="The four lights on a phone"></p><p>Once created each light can be controlled independently using profiles. Open the light&rsquo;s actions menu
+and choose <strong>Edit</strong> to configure each channel&rsquo;s profile.</p><p>The fixed profile allows running lights at a constant brightness or color. This is generally useful for
+creating on-demand moonlights or during photo shoots of the tank.</p><p><img src=images/configuration-testing-05-light-fixed-profile-desktop.png alt="Fixed profile">
+<img src=images/configuration-testing-05-light-fixed-profile-mobile.png alt="Fixed profile on a phone"></p><p>The diurnal profile allows users to simulate the daylight cycle by an exponential ramp up and ramp down
+with most of the time operating at maximum PWM value. The diurnal profile cannot be visualized in the
+reef-pi dashboard itself, but if you have adafruit.io integration enabled, then you can observe the
+diurnal profile generated PWM values in your adafruit.io dashboard. Here is an example from my build:</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/063/679/medium800/adafruit_products_diurnal-cycle.png?1539876141 alt="Diurnal cycle in Adafruit IO"></p><p>The auto (interval) profile allows users to set a specific light intensity throughout the day at two
+hour intervals. reef-pi linearly increments/decrements the PWM values in between the two-hour
+intervals. This is an effective way to simulate the daylight cycle with finer control over how steep the
+PWM value ramp up/down will be.</p><p><img src=images/configuration-testing-06-light-auto-profile-desktop.png alt="Interval profile">
+<img src=images/configuration-testing-06-light-auto-profile-mobile.png alt="Interval profile on a phone"></p><p>This build guide covers Kessil and actinic LED strip controllers, but the basic circuitry should work
+for a variety of LED light types. reef-pi community members have used raw power MOSFETs to a Meanwell
+LDD driver based control circuit for other proprietary/branded lights or cheaper (and often times not UL
+listed) black boxes or completely DIY lights made with Cree or Luxeon LEDs (3W).</p><p>This guide uses an Adafruit PCA9685 board, which gives up to 16 PWM channels. If you need only two PWM
+channels (e.g. only one Kessil light controller) then you can just use the Raspberry Pi. reef-pi can use
+the Raspberry Pi&rsquo;s hardware timers (GPIO pin 18 & 19) natively for PWM. Just remember Pi based PWM pins
+are limited to two and in the reef-pi UI they are denoted as pin 0 and 1 for GPIO pin 18 and 19.</p><p>Thank you for reading through the light controller guide, we&rsquo;ll look into the pH monitoring module in
+reef-pi in our next guide.</p></div></div></div></div></main></div><footer class=footer><div class=container><div class=text-muted>2016-2026 &copy; Ranjib Dey, All rights reserved. Site powered by <a href=https://gohugo.io/>Hugo</a> and
+<a href=https://github.com/nurlansu/hugo-sustain/>sustain</a> with ♥</div></div><div class=container><a href=/es-es/ hreflang=es-es lang=es-es>Inicio en español</a></div></footer><script src=https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.min.js integrity=sha384-nsg8ua9HAw1y0W1btsyWgBklPnCUAFLuTMS2G72MMONqmOymq585AcH49TLBQObG crossorigin=anonymous></script></body></html>

@@ -1,0 +1,128 @@
+<!doctype html><html lang=en-us><head><meta charset=utf-8><meta http-equiv=x-ua-compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1"><meta name=author content="Ranjib Dey"><link rel=icon href=https://reef-pi.github.io/img/favicon.ico sizes="16x16 32x32 48x48"><link rel=icon type=image/svg+xml href=https://reef-pi.github.io/img/reef-pi-icon.svg><link rel=apple-touch-icon href=https://reef-pi.github.io/img/apple-touch-icon.png><title>reef-pi Guide 1: Setup and demonstration | reef-pi - An opensource reef tank controller based on Raspberry Pi</title><meta name=description content="Guide 1 of 7, refreshed for reef-pi 7.0. Screenshots come from 7.0 development builds, so RC1 can differ in small details. Hardware photos and diagrams are from the original Adafruit Learn guide. Read safety and bench validation before connecting equipment.
+ Overview reef-pi is a DIY reef aquarium controller based on Raspberry Pi. It eases maintaining reef aquariums by automating day to day reef keeping chores. Reef aquariums are saltwater aquariums with live corals."><link href=https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css rel=stylesheet integrity=sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl crossorigin=anonymous><link rel="preload stylesheet" href=/css/main.min.css as=style><link rel=stylesheet type=text/css href=https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css><link rel=stylesheet href=/css/img.css><link rel=stylesheet href=/css/brand.css></head><body><div id=content><a class=skip-link href=#main-content>Skip to content</a><header class="container mb-3"><nav class="navbar navbar-expand-lg" aria-label="Main navigation"><div class=container-fluid><a class="navbar-brand d-flex align-items-center" href=/><img src=https://reef-pi.github.io/img/reef-pi-mark.svg width=48 height=48 alt class=me-2>
+<span class="h3 mb-0">reef-pi</span></a>
+<button class=navbar-toggler type=button data-bs-toggle=collapse data-bs-target=#navbar aria-controls=navbar aria-label="Toggle navigation" aria-expanded=false>
+<i class="fa fa-bars" aria-hidden=true></i></button><div id=navbar class="collapse navbar-collapse"><ul class="navbar-nav ms-auto mb-2 mb-lg-0"><li class=nav-item><a class=nav-link href=/guides/>GUIDES</a></li><li class=nav-item><a class=nav-link href=/additional-documentation/>ADDITIONAL DOCUMENTATION</a></li></ul></div></div></nav></header><main id=main-content tabindex=-1><div class=container><h1 class=mt-3>reef-pi Guide 1: Setup and demonstration</h1><div class="blog-title my-4"><div></div></div><div class=panel><div class=panel-body><div class=blogpost><blockquote><p>Guide 1 of 7, refreshed for reef-pi 7.0. Screenshots come from 7.0 development builds, so RC1 can differ in small details. Hardware photos and diagrams are from the original <a href=https://learn.adafruit.com/reef-pi-installation-and-configuration>Adafruit Learn guide</a>. Read <a href=/additional-documentation/safety/>safety and bench validation</a> before connecting equipment.</p></blockquote><h2 id=overview>Overview</h2><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/060/762/medium800/adafruit_products_DSC_0266.jpg?1535873149 alt="The reef-pi controller"></p><p>reef-pi is a DIY reef aquarium controller based on Raspberry Pi. It eases maintaining reef aquariums by
+automating day to day reef keeping chores. <a href=https://adafru.it/CqJ>Reef aquariums</a> are saltwater
+aquariums with live corals. Keeping corals alive in the captive environment requires precise lighting,
+strong water movement, and more stable water chemistry (salinity, pH, calcium etc) than fish-only marine
+aquariums.</p><p>The controller software runs on Raspberry Pi and uses ancillary electronics for all of its
+functionality. It&rsquo;s a modular controller and can be configured to run only a small set of features. Due
+to the open nature of the project, it&rsquo;s also easier to adopt reef-pi electronics to accommodate new or
+custom hardware (pumps, lights etc). This is the first guide in the reef-pi series which provides an
+overview of the controller software features, installation process and finally testing it with some
+common electronics (LED dimming, etc.). Though the reef-pi project&rsquo;s main goal is to automate reef
+aquariums, it can be useful in freshwater aquariums or even general purpose equipment control (e.g. a
+web-enabled powerstrip or building a Christmas lighting setup, etc.)</p><p>Following is a list of features reef-pi provides (also called modules):</p><ol><li>Equipment control. On-demand or periodically using timers.</li><li>Salinity control, by detecting water level and when it falls below a threshold (due to evaporation)
+pour fresh water into the tank.</li><li>Temperature control. Monitoring tank temperature and switching on/off heater and chillers to maintain
+it within a range. Alert if temperature goes outside the specified temperature range.</li><li>Light simulation. Simulate diurnal cycle, lunar cycle and other means of sunrise to sunset simulation
+using LED lights.</li><li>pH control, continuous monitoring of tank pH, control equipment and dosing based on thresholds and
+alert if it goes beyond a specified range.</li><li>Automated dosing. Periodically add chemical reagents (e.g. calcium & alkalinity supplements) or liquid
+food in the tank.</li><li>Macro. Automate multi-step reef keeping workflows such as water change.</li></ol><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/060/761/medium800/adafruit_products_aio.png?1535872732 alt="All in one controller"></p><p>All in one (multiple modules) controller based on reef-pi.</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/085/157/medium800/adafruit_products_Screen_Shot_2019-11-27_at_10.52.40_PM.png?1574926144 alt="reef-pi dashboard"></p><p>reef-pi dashboard, configured with different modules.</p><h2 id=parts>Parts</h2><p>You will only need a working Raspberry Pi to play with the software. I highly recommend the kit version
+as it comes with SD card, power supply and HDMI connector. Pi Zero, 2, 3 any Pi B+ will work.</p><ul><li><a href=https://www.adafruit.com/product/3410>Raspberry Pi Zero W Budget Pack</a>: includes Pi Zero W</li><li>1 x <a href=https://www.adafruit.com/product/300>LED</a></li><li>1 x <a href=https://www.adafruit.com/product/2781>Resistor</a>: 470 ohm resistor</li><li>1 x <a href=https://www.adafruit.com/product/1953>jumper wires</a>: male female jumper wires</li><li>1 x <a href=https://www.adafruit.com/product/64>Breadboard, 1/2 size</a></li></ul><h2 id=raspberry-pi-configuration>Raspberry Pi Configuration</h2><p>reef-pi requires a Raspberry Pi running Raspbian or Noobs. Adafruit already has guides on
+<a href=https://adafru.it/dDL>Preparing SD card</a>, <a href=https://adafru.it/dDM>First-time configuration</a>,
+<a href=https://adafru.it/dDN>Network</a> and <a href=https://adafru.it/jvB>SSH</a> setup. We&rsquo;ll not repeat those, if you
+are not familiar with Raspberry Pi, use those guides in exact order to get a working Raspberry Pi with
+latest Raspbian installed and network configured.</p><p>It&rsquo;s always recommended you update Raspbian before installing reef-pi. We&rsquo;ll also enable network time to
+keep the Raspberry Pi time up to date from the Internet.</p><pre><code>sudo apt-get update -y
+sudo apt-get upgrade -y
+sudo systemctl start systemd-timesyncd
+sudo systemctl enable systemd-timesyncd
+</code></pre><p>reef-pi uses the <a href=https://adafru.it/CqK>Raspberry Pi&rsquo;s hardware timers</a> for PWM (used for LED dimming,
+DC motor control etc.). This allows reef-pi to use up to two PWM channels without any ancillary
+electronics. This feature is only available in newer Linux kernels (4.9 and above). We have to edit the
+<code>/boot/config.txt</code> file and add this line at the end to enable it (then reboot):</p><pre><code>dtoverlay=pwm-2chan
+</code></pre><p>reef-pi uses a DS18B20 temperature sensor, which requires the one wire protocol to be enabled in the
+Linux kernel. reef-pi also uses the I2C communications protocol for some features. We&rsquo;ll use the
+<code>raspi-config</code> tool from the terminal for enabling both one wire and I2C.</p><pre><code>sudo raspi-config
+</code></pre><p>From the terminal type <code>sudo raspi-config</code>, select <strong>Interfacing Options</strong>, then select <strong>1-Wire</strong>,
+select <strong>Yes</strong> to enable, then restart.</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/085/158/medium800/adafruit_products_Screen_Shot_2019-11-28_at_12.50.30_AM.png?1574931039 alt=raspi-config>
+<img src=https://cdn-learn.adafruit.com/assets/assets/000/085/159/medium800/adafruit_products_Screen_Shot_2019-11-28_at_12.53.29_AM.png?1574931226 alt="raspi-config interfacing options">
+<img src=https://cdn-learn.adafruit.com/assets/assets/000/085/164/medium800/adafruit_products_Screen_Shot_2019-11-28_at_12.56.37_AM.png?1574932097 alt="raspi-config 1-Wire">
+<img src=https://cdn-learn.adafruit.com/assets/assets/000/085/162/medium800/adafruit_products_Screen_Shot_2019-11-28_at_1.01.12_AM.png?1574931792 alt="raspi-config I2C">
+<img src=https://cdn-learn.adafruit.com/assets/assets/000/085/165/medium800/adafruit_products_Screen_Shot_2019-11-28_at_1.02.59_AM.png?1574932202 alt="raspi-config SPI"></p><h3 id=update-hostname>Update Hostname</h3><p>You can use the <code>raspi-config</code> tool to rename the Raspberry Pi to something else. For example, I named
+one of my reef-pi controllers as biocube29 (the name of the tank). Doing so allows accessing the reef-pi
+web UI as <code>http://biocube29.local</code> from other devices in the same network.</p><h3 id=disable-spi>Disable SPI</h3><p>reef-pi does not use SPI, and disabling it will allow reusing the SPI pins as normal GPIO. The
+<code>raspi-config</code> utility can be used for this as well (disabling SPI).</p><h3 id=reboot-and-install-reef-pi>Reboot and Install reef-pi!</h3><p>Finally, we&rsquo;re ready to install the software. <code>sudo reboot</code> the Pi to make all the changes active.</p><p>Next, download and install reef-pi. The <a href=/guides/install/>installation guide</a> has the current packages for each Raspberry Pi model and how to check them before installing.</p><p>That&rsquo;s it! reef-pi should be installed and running, you should be able to access the reef-pi UI by
+visiting the Raspberry Pi IP (or <code>hostname.local</code>, if you have set a hostname) in your browser. You&rsquo;ll
+get this login prompt:</p><p><img src=images/installation-and-ui-overview-01-sign-in-desktop.png alt="Sign in">
+<img src=images/installation-and-ui-overview-01-sign-in-mobile.png alt="Sign in on a phone"></p><p>Enter <code>reef-pi</code> as both username and password and click <strong>Sign In</strong>. These are the default credentials
+reef-pi ships with. You will then be redirected to the main dashboard:</p><p><img src=images/installation-and-ui-overview-02-dashboard-first-start-desktop.png alt="Dashboard on first start">
+<img src=images/installation-and-ui-overview-02-dashboard-first-start-mobile.png alt="Dashboard on first start on a phone"></p><p>The tiles read &ldquo;Not configured&rdquo; until a temperature probe, pH probe or ATO exists: that is expected on a
+fresh install. The footer shows the controller name, current time, reef-pi version, uptime, IP and any
+error.</p><p>Next, let&rsquo;s customize the reef-pi installation for our specific use. For this, head over to
+<strong>Configuration</strong> and change the controller name from <code>reef-pi</code> to <code>adafruit-test</code> and click the
+<strong>Update</strong> button to save the setting.</p><p><img src=images/installation-and-ui-overview-03-settings-rename-capabilities-desktop.png alt="Settings: controller name and capabilities">
+<img src=images/installation-and-ui-overview-03-settings-rename-capabilities-mobile.png alt="Settings on a phone"></p><p>Once the name is updated, head to the <strong>Admin</strong> section and hit <strong>Reload</strong>. This will restart the reef-pi
+program. Refresh your browser and you should see the name change in the UI.</p><p><img src=images/installation-and-ui-overview-04-admin-desktop.png alt=Admin>
+<img src=images/installation-and-ui-overview-04-admin-mobile.png alt="Admin on a phone"></p><p>At this point, reef-pi is up and running and responding, nice work!</p><p>We will next take a brief look at the UI and modules in general and test some of them using simple LEDs.</p><h2 id=ui-overview>UI Overview</h2><p>The reef-pi web UI has a sidebar (the bottom bar on a phone) with one entry per category of
+functionality (also called modules). For example, the temperature controller features are under the
+&ldquo;temperature&rdquo; entry. There are few entries that are not specific to a module and relevant to the
+controller as a whole (like &ldquo;configuration&rdquo; and &ldquo;dashboard&rdquo;). Most of the time, the first page or landing
+page is the dashboard. This is the default configuration that reef-pi ships with. It is possible to
+disable the dashboard from the configuration module.</p><h3 id=configuration>Configuration</h3><p>The Configuration UI holds all the meta information about the reef-pi controller. reef-pi configuration
+shows what modules are active as well as features available in them. This is a brief overview of
+individual sections as relevant in this guide. It is recommended that every new reef-pi build goes
+through these steps to ensure appropriate setup and avoid hard to diagnose issues later in the build
+process.</p><h4 id=admin>Admin</h4><p>This section of the configuration holds administrative buttons that allow reload, reboot, power down and
+sign off. Most of the changes in the configuration UI (like telemetry, authentication, settings etc.)
+require a reload. A reload only restarts the controller software without restarting the whole Raspberry
+Pi. The Reboot button restarts the whole Raspberry Pi including Raspbian and reef-pi software. The Power
+Off button shuts down the Raspberry Pi, making it safe to unplug the power supply. It is recommended to
+power off the reef-pi controller before unplugging the power cable or adding a new sensor, etc.</p><h4 id=settings>Settings</h4><p>This is the section where the individual modules are activated or deactivated (under capabilities).
+Controller name, network interface (ethernet or wifi) that is used to detect the IP address, and various
+other global configuration (such as https) are enabled here. Any changes in settings require a reload to
+come into effect.</p><h4 id=authentication>Authentication</h4><p>By default, reef-pi ships with the username and password set to <code>reef-pi</code>. You should update it to your
+preferred username and password. I highly recommend using a password manager and setting a 32 character
+random password (generated by a password manager). Note: As a security posture, reef-pi does not show any
+password that&rsquo;s previously set in the UI. So, if you notice the password field is blank, it&rsquo;s normal and
+expected. Once updated, username and password changes will require a reload of reef-pi to come into
+effect.</p><p><img src=images/installation-and-ui-overview-05-authentication-desktop.png alt=Authentication>
+<img src=images/installation-and-ui-overview-05-authentication-mobile.png alt="Authentication on a phone"></p><h3 id=connectors--drivers>Connectors & Drivers</h3><p>All physical equipment and sensors are associated with the reef-pi controller using connectors. There are
+four different types of connectors in reef-pi.</p><ul><li><strong>Outlets</strong>: digital output connectors used for equipment control.</li><li><strong>Inlets</strong>: digital input connectors used for sensing water level and other on/off signals.</li><li><strong>Jacks</strong>: PWM output connectors used for light and wave maker controls.</li><li><strong>AnalogInputs</strong>: analog input connectors used for pH probes and current monitors.</li></ul><p>Connectors are provided by Drivers. Individual drivers can offer multiple types and numbers of
+connectors. For example, every reef-pi has a built-in Raspberry Pi driver that provides a number of pins
+that can be used as either inlet or outlet, and two PWM pins (jack). reef-pi supports the pH board,
+PCA9685 PWM and several other drivers, each of which exposes a variety of inlets, outlets, jacks and
+analog inputs that we&rsquo;ll explore in this tutorial series.</p><p><img src=images/installation-and-ui-overview-06-drivers-desktop.png alt=Drivers>
+<img src=images/installation-and-ui-overview-06-drivers-mobile.png alt="Drivers on a phone"></p><h3 id=dashboard>Dashboard</h3><p>The dashboard is a special capability of reef-pi that can be enabled and disabled from the settings
+section under the configuration tab. When enabled, the dashboard shows a tile per monitored resource.</p><p>The exact tiles depend on what features are enabled and in use, since charts are generated from usage
+data. For example, if the temperature module is enabled and a temperature controller is configured, then
+a temperature tile with the latest reading, a gauge and a chart is shown. The equipment strip lists every
+equipment item with an on/off switch.</p><p>Now that we have covered the basic UI components, let&rsquo;s use an LED to test a few modules of reef-pi on the
+next page.</p><h2 id=testing>Testing</h2><h3 id=equipment-and-timers>Equipment and Timers</h3><p>Let&rsquo;s test reef-pi&rsquo;s equipment module with some prototype electronics. For this, we&rsquo;ll make an LED blink
+on-demand and then using timers with reef-pi. Power off reef-pi and prepare the following circuit.</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/060/839/medium800/adafruit_products_Screen_Shot_2018-09-02_at_11.41.11_PM.png?1535956974 alt="LED circuit"></p><p>Connect Raspberry Pi GPIO pin 24 to the positive end of a common LED using a jumper wire. The negative
+end of the LED should be connected to any of the Raspberry Pi&rsquo;s GND pins via a 470-ohm resistor.</p><p>Once the prototype circuit is in place, power up reef-pi and head over to <strong>Configuration >
+Connectors</strong>. Create an outlet with GPIO pin 24.</p><p><img src=images/testing-01-connectors-new-outlet-desktop.png alt="New outlet">
+<img src=images/testing-01-connectors-new-outlet-mobile.png alt="New outlet on a phone"></p><p>Next, head over to the <strong>Equipment</strong> page and create an equipment with the outlet:</p><p><img src=images/testing-02-equipment-new-desktop.png alt="New equipment">
+<img src=images/testing-02-equipment-new-mobile.png alt="New equipment on a phone"></p><p>Once the test equipment is created, you can click on the on/off toggle switch and the LED should turn
+on/off accordingly.</p><p><img src=images/testing-03-equipment-on-desktop.png alt="Equipment switched on">
+<img src=images/testing-03-equipment-on-mobile.png alt="Equipment switched on on a phone"></p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/060/845/medium800/adafruit_products_Screen_Shot_2018-09-03_at_12.34.22_AM.png?1535960089 alt="LED on a breadboard"></p><h3 id=jacks-and-lighting>Jacks and Lighting</h3><p>In reef-pi, jacks refer to PWM output pins. They are used in dimming lights or controlling dosing pumps
+etc. reef-pi supports native Raspberry Pi hardware timer-based PWM or PCA9685 board based PWM. In this
+guide, we&rsquo;ll use Raspberry Pi based PWM.</p><p>A Raspberry Pi provides two hardware-based timers and, by default, they are on GPIO pins 18 and 19. The
+Linux kernel uses these two pins to provide two PWM channels, which it calls 0 and 1. Thus in reef-pi,
+jack numbers 0 and 1 represent Raspberry Pi GPIO 18 or 19 based PWM output pins.</p><p>Let&rsquo;s create a jack with pin 0 and the <strong>Raspberry Pi</strong> driver (make sure to choose it from the driver
+dropdown).</p><p><img src=images/testing-04-connectors-new-jack-desktop.png alt="New jack">
+<img src=images/testing-04-connectors-new-jack-mobile.png alt="New jack on a phone"></p><p>Next, head to the <strong>Lights</strong> page, create a light and associate the jack with it.</p><p><img src=images/testing-05-lights-new-desktop.png alt="New light">
+<img src=images/testing-05-lights-new-mobile.png alt="New light on a phone"></p><p>By default lights are created with a fixed profile, that automatically sets the light intensity to a fixed
+value of 0. The light&rsquo;s row has an <strong>Auto</strong> button, which switches the light between its automatic profile
+and on-demand control.</p><p><img src=images/testing-06-lights-list-desktop.png alt="The light">
+<img src=images/testing-06-lights-list-mobile.png alt="The light on a phone"></p><p>Open the light&rsquo;s actions menu, choose <strong>Edit</strong>, select the <strong>Fixed</strong> profile, set the slider to 50% and
+click <strong>Save</strong>.</p><p><img src=images/testing-07-light-fixed-profile-desktop.png alt="Fixed profile at 50%">
+<img src=images/testing-07-light-fixed-profile-mobile.png alt="Fixed profile at 50% on a phone"></p><p>You should notice the LED wired to GPIO 18 turn on. You can verify the LED is being dimmed as you update
+the light&rsquo;s value in reef-pi using the slider and click save. We&rsquo;ll use the same circuit with appropriate
+transistors to make a full blown light controller in a later guide.</p><p>Equipment and light prototype circuit on a breadboard:</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/060/840/medium800/adafruit_products_167F86AE-B732-49F8-B6B0-10B88FBEB7EA.jpeg?1535957814 alt=Breadboard></p><h3 id=alert-setup-and-test-email>Alert setup and test email</h3><p>Next, we&rsquo;ll configure reef-pi to send email alerts when something bad happens (for example, a temperature
+sensor returning higher than expected readings). Alert configuration is specified in <strong>Configuration >
+Telemetry</strong>. It&rsquo;s highly recommended you use an app specific password instead of your main email
+password. A user&rsquo;s email should always be protected by two factor authentication. For Gmail users, app
+passwords can be generated <a href=https://adafru.it/CqM>here</a>. Similar things exist for Hotmail, Yahoo, and
+most other online email providers.</p><p><img src=images/testing-08-telemetry-email-desktop.png alt="Email alerts">
+<img src=images/testing-08-telemetry-email-mobile.png alt="Email alerts on a phone"></p><p>After all the email configuration is saved, click on the <strong>Update</strong> button and reload reef-pi. Once
+reef-pi is reloaded, click on the <strong>Send test message</strong> button. You should receive a test email within a
+minute or so.</p><p>reef-pi can be configured to send alerts as text messages by configuring the To address with the
+appropriate SMS gateway email address. For example, in the US, T-Mobile users can use
+<code>&lt;Phone number>@tmomail.net</code> as the email address to send text messages using emails.</p><h3 id=concluding-remarks-and-next-steps>Concluding Remarks and Next Steps</h3><p>We covered all the basic features for a reef-pi controller. This will serve as a foundation for the next
+set of guides that will incorporate ancillary electronics to control actual equipment and sensors.</p><p>reef-pi stores all its data in the file <code>/var/lib/reef-pi/reef-pi.db</code>. This file, along with the specific
+version of reef-pi which created the database file, can always recreate a reef-pi controller. Older
+reef-pi versions are available on GitHub. Thus, users only have to make a backup of the database file
+periodically to back up their controller.</p></div></div></div></div></main></div><footer class=footer><div class=container><div class=text-muted>2016-2026 &copy; Ranjib Dey, All rights reserved. Site powered by <a href=https://gohugo.io/>Hugo</a> and
+<a href=https://github.com/nurlansu/hugo-sustain/>sustain</a> with ♥</div></div><div class=container><a href=/es-es/ hreflang=es-es lang=es-es>Inicio en español</a></div></footer><script src=https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.min.js integrity=sha384-nsg8ua9HAw1y0W1btsyWgBklPnCUAFLuTMS2G72MMONqmOymq585AcH49TLBQObG crossorigin=anonymous></script></body></html>

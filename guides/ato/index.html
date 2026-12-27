@@ -1,0 +1,75 @@
+<!doctype html><html lang=en-us><head><meta charset=utf-8><meta http-equiv=x-ua-compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1"><meta name=author content="Ranjib Dey"><link rel=icon href=https://reef-pi.github.io/img/favicon.ico sizes="16x16 32x32 48x48"><link rel=icon type=image/svg+xml href=https://reef-pi.github.io/img/reef-pi-icon.svg><link rel=apple-touch-icon href=https://reef-pi.github.io/img/apple-touch-icon.png><title>reef-pi Guide 4: Water level controller (ATO) | reef-pi - An opensource reef tank controller based on Raspberry Pi</title><meta name=description content="Guide 4 of 7, refreshed for reef-pi 7.0. Screenshots come from 7.0 development builds, so RC1 can differ in small details. Hardware photos and diagrams are from the original Adafruit Learn guide. Read safety and bench validation before connecting equipment.
+ Overview Welcome to the fourth guide in reef-pi series. In this guide, we&rsquo;ll be building a water level controller. In the home environment, reef aquariums lose water due to evaporation."><link href=https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css rel=stylesheet integrity=sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl crossorigin=anonymous><link rel="preload stylesheet" href=/css/main.min.css as=style><link rel=stylesheet type=text/css href=https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css><link rel=stylesheet href=/css/img.css><link rel=stylesheet href=/css/brand.css></head><body><div id=content><a class=skip-link href=#main-content>Skip to content</a><header class="container mb-3"><nav class="navbar navbar-expand-lg" aria-label="Main navigation"><div class=container-fluid><a class="navbar-brand d-flex align-items-center" href=/><img src=https://reef-pi.github.io/img/reef-pi-mark.svg width=48 height=48 alt class=me-2>
+<span class="h3 mb-0">reef-pi</span></a>
+<button class=navbar-toggler type=button data-bs-toggle=collapse data-bs-target=#navbar aria-controls=navbar aria-label="Toggle navigation" aria-expanded=false>
+<i class="fa fa-bars" aria-hidden=true></i></button><div id=navbar class="collapse navbar-collapse"><ul class="navbar-nav ms-auto mb-2 mb-lg-0"><li class=nav-item><a class=nav-link href=/guides/>GUIDES</a></li><li class=nav-item><a class=nav-link href=/additional-documentation/>ADDITIONAL DOCUMENTATION</a></li></ul></div></div></nav></header><main id=main-content tabindex=-1><div class=container><h1 class=mt-3>reef-pi Guide 4: Water level controller (ATO)</h1><div class="blog-title my-4"><div></div></div><div class=panel><div class=panel-body><div class=blogpost><blockquote><p>Guide 4 of 7, refreshed for reef-pi 7.0. Screenshots come from 7.0 development builds, so RC1 can differ in small details. Hardware photos and diagrams are from the original <a href=https://learn.adafruit.com/reef-pi-water-level-controller>Adafruit Learn guide</a>. Read <a href=/additional-documentation/safety/>safety and bench validation</a> before connecting equipment.</p></blockquote><h2 id=overview>Overview</h2><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/062/599/medium800/sensors_Acanthastrea_Echinata.jpg?1538030356 alt="Acanthastrea echinata coral"></p><p>Welcome to the fourth guide in reef-pi series. In this guide, we&rsquo;ll be building a water level
+controller. In the home environment, reef aquariums lose water due to evaporation. The loss of water
+results in an increase in salinity since salt does not evaporate. Natural salt water has a fixed
+specific gravity (used to represent salinity) of 1.026. Corals are very sensitive to salinity and a
+small salinity fluctuation can cause significant stress to them. To address this, fresh water
+(filtered using reverse osmosis and de-ionized) is added to replenish the evaporated water, which in
+turn keeps the overall water volume the same, thus keeping the salinity fixed at 1.026. This is called
+top off.</p><p>While a reef hobbyist can manually top off, a water level controller automates the top off process by
+monitoring the reef aquarium water level and pouring fresh water by switching a pump. These types of
+controllers are popularly called Auto Top Off or ATO. An ATO is critical for keeping salinity at exactly
+1.026 in smaller aquariums.</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/062/899/medium800/sensors_28595219-CCF3-498E-9C90-AE4345160D7C.jpeg?1538492879 alt="Water level sensor"></p><p>This guide assumes you have a working reef-pi setup along with the power controller module. Follow the
+<a href=/guides/power/>first two guides</a> if you have not. We&rsquo;ll be
+extending our previous power controller build to add an optical water level sensor and a water pump
+(connected via the American DJ SR P8 power strip) to pour fresh RO/DI (reverse osmosis, de-ionized)
+water into the aquarium. Although in this guide we are extending our temperature & power controller, it
+is also possible to build a standalone ATO controller using reef-pi.</p><h2 id=parts>Parts</h2><p>We are extending the <a href=/guides/temperature/>temperature controller</a>
+that we have built in the course of the last three guides. We&rsquo;ll extend the main circuit built on
+Perma-Proto HAT to provide three male jumper pins that will be connected with the optical sensor
+breakout board.</p><ul><li>1 x <a href=https://www.dfrobot.com/product-1470.html>Water level sensor</a>: infrared water level sensor with
+breakout board. We&rsquo;ll be using this optical water level sensor breakout board from DFRobot that
+simplifies the integration of the optical sensor with the GPIO pins of the Raspberry Pi.</li><li>1 x <a href=https://www.amazon.com/dp/B0713T9PRP/>ATO water pump</a>: water pump to pour RO/DI water from the
+ATO container to the reef tank</li><li>1 x <a href=https://www.amazon.com/dp/B0713T89R1/>Power adapter</a>: 12V power adapter for the ATO pump</li></ul><h2 id=circuit-construction>Circuit Construction</h2><p>The optical sensor breakout board requires a three pin connection using 5V, GND and any of the
+available GPIO on the Raspberry Pi.</p><p>Following is the required circuit:</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/062/884/medium800/sensors_Screen_Shot_2018-10-02_at_12.38.50_AM.png?1538466664 alt="ATO circuit"></p><p>With power controller circuit:</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/062/885/medium800/sensors_Screen_Shot_2018-10-02_at_12.50.35_AM.png?1538466676 alt="ATO circuit with the power controller"></p><p>We&rsquo;ll solder three male header pins for connecting the breakout board. Notice the green colored solid
+core wire is connecting pin GPIO17 with one of the male header pins. The other two pins are connected
+to GND and the 5V rail.</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/062/752/medium800/sensors_FFE55617-8735-47FF-BF25-239E4B3A7A49.jpeg?1538375050 alt="Soldered header pins"></p><p>Closeup photo of the ATO circuit. Notice the temperature circuit (for DS18B20 sensor) is located right
+above the ATO circuit.</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/062/895/medium800/sensors_951F93BF-78CC-47C5-85C4-8345BEC380DF.png?1538492478 alt="ATO circuit closeup"></p><p>It is perfectly fine to use a separate Perma-Proto board (my personal favorite is the
+<a href=http://adafru.it/723>mint tin size</a> Perma-Proto board) if you find the Perma Proto HAT is too crowded.</p><p>That&rsquo;s it. Like most of the reef-pi electronics, the ATO circuit is really simple. Next, we&rsquo;ll go ahead
+and mount it along with the optical sensor breakout board in the housing.</p><h2 id=building-the-housing>Building the Housing</h2><p>Here we&rsquo;ll be mounting the optical sensor breakout board in addition to all the electronics that&rsquo;s
+already present in our reef-pi build. For this, start with locating the DFRobot breakout board at the
+bottom of the housing. I generally wall mount the reef-pi housing and prefer to keep all connectors
+(temperature sensor, pH sensor, power strip connector, etc.) at the bottom panel of the housing.</p><p>Draw the outline of the breakout board along with locations for standoffs, and then drill holes using a
+Dremel or drill driver. The optical sensor breakout board uses a 4 pin JST connector, hence we&rsquo;ll make a
+rectangular hole for it. I use a file to smooth out the edges after making the initial hole with a
+Dremel.</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/062/755/medium800/sensors_BDE44972-1099-4262-94C3-47649C29D95A.jpeg?1538375149 alt="Housing with the rectangular hole"></p><p>Ignore the other two round holes present on the right-hand side of the housing for the time being, they
+are made to accommodate an extra temperature sensor and light controller connector. They will be used in
+the next build. I was lazy, so I did the drilling in one step :-)</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/062/754/medium800/sensors_D57357CC-DE03-4121-8D04-99E37012005D.jpeg?1538375132 alt="Housing holes"></p><p>In addition to the rectangular hole for the optical sensor&rsquo;s JST connector, drill holes for fixing the
+breakout board with nylon screws. The breakout board has two holes for mounting. Once the necessary
+holes are made, fix the breakout board with nylon screws.</p><p>Wire everything up. Notice I have passed the optical sensor breakout board 3 wire ribbon from beneath
+the Perma-Proto HAT. Make sure 5V (red), GND (black) and GPIO 17 (green) wires are connected correctly.</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/062/869/medium800/sensors_CCDBD9FA-E28C-497E-AF6D-AAF850C8B7C4.jpeg?1538450637 alt="Wired controller"></p><p>Here is a close up of the build with the optical sensor attached, along with the rest of the sensors and
+connections. That&rsquo;s it, the reef-pi ATO build is complete. Next, we&rsquo;ll go through the configuration and
+testing of our ATO controller.</p><h2 id=configuration--testing>Configuration & Testing</h2><p>Power up your reef-pi controller once all the sensors are connected alongside the power strip. Connect
+reef-pi to your computer and go to the reef-pi user interface (UI) to configure the new ATO controller.</p><p>Digital inputs, such as optical sensors, are represented as inlets in reef-pi. Inlets are then
+associated with ATO controllers to monitor the water level sensor and turn on or off the ATO pump (a
+submersible or peristaltic pump, declared as an equipment in reef-pi).</p><p>To create an inlet, open <strong>Configuration > Connectors</strong>. Click <strong>Add connector</strong>, choose the type
+<strong>Inlet</strong>, give it a name and pick the GPIO pin number. In our case the GPIO pin number is 17. I am
+naming the inlet &ldquo;Optical Sensor&rdquo;.</p><p><img src=images/configuration-testing-01-connectors-new-inlet-desktop.png alt="New inlet form">
+<img src=images/configuration-testing-01-connectors-new-inlet-mobile.png alt="New inlet form on a phone"></p><blockquote><p>Inlets and Outlets in reef-pi are always associated with GPIO pin numbers. These are not serial
+numbers of the pins (for example the GPIO 17 pin is the 11th pin).</p></blockquote><p>Once created, the new inlet will be visible in the UI.</p><p><img src=images/configuration-testing-02-connectors-inlets-desktop.png alt="The inlet in the connector list">
+<img src=images/configuration-testing-02-connectors-inlets-mobile.png alt="The inlet in the connector list on a phone"></p><p>Next, head over to the ATO page. Create a new ATO by clicking <strong>Add</strong>. The form separates sensor and
+timing, pump control, and safety and alert settings. Associate the newly created inlet with it. We&rsquo;ll
+name it Adafruit. Notice the default check frequency is set to 120
+seconds. This means reef-pi will check the inlet (the optical sensor in this case) every 120 seconds
+and switch the control pump on or off if specified. Choose <strong>Equipment</strong> as the control and pick the
+pump&rsquo;s equipment as the target. The <strong>Status</strong> drop-down menu controls whether the ATO will be enabled
+or disabled. Click <strong>Save</strong>.</p><p><img src=images/configuration-testing-03-ato-new-desktop.png alt="New ATO form">
+<img src=images/configuration-testing-03-ato-new-mobile.png alt="New ATO form on a phone"></p><p>Once created, the ATO controller will start monitoring the inlet. Since the optical water level sensor
+is out of water, the ATO control pump will be turned on. Expand the ATO controller to see its read-only
+sensor, pump, and safety summary. Its usage chart shows hourly ATO control pump usage in seconds once
+data is available; a new controller shows an empty message first. <strong>Reset usage</strong> clears that history,
+and the action menu contains Edit and Delete.</p><p><img src=images/configuration-testing-04-ato-expanded-desktop.png alt="ATO controller expanded">
+<img src=images/configuration-testing-04-ato-expanded-mobile.png alt="ATO controller expanded on a phone"></p><p>For more comprehensive physical testing, use a table lamp or any other suitable AC device to simulate
+turning on a control pump and a cup of water to simulate the water level changes. Reduce the ATO
+control frequency to a smaller check interval (for example 2 seconds). Now, if you submerge the optical
+water level sensor inside the cup of water, the table lamp should turn off within a couple of seconds
+and if the optical water level sensor is moved out of water reef-pi should turn on the table lamp.</p><p><img src=https://cdn-learn.adafruit.com/assets/assets/000/062/891/medium800/sensors_63FEF74D-DD8C-445C-84E3-18ACEF6791AC.jpeg?1538487137 alt="Table lamp test"></p><p>The ATO controller in reef-pi is built by connecting an inlet item with an equipment item. Though it is
+built for water level control (and salinity indirectly) it can be used to automate a host of things,
+since mechanical switches, float switches, etc. can also be used as inlets.</p><p>A lower check interval will cause higher CPU usage in reef-pi. reef-pi allows charting CPU and memory
+usage (enable the health check feature in configuration). Keep a watch on those graphs to understand
+if your controller is loading your CPU.</p><p>Thank you for reading through the water level controller guide. We&rsquo;ll go through the lighting
+controller in the next reef-pi guide.</p></div></div></div></div></main></div><footer class=footer><div class=container><div class=text-muted>2016-2026 &copy; Ranjib Dey, All rights reserved. Site powered by <a href=https://gohugo.io/>Hugo</a> and
+<a href=https://github.com/nurlansu/hugo-sustain/>sustain</a> with ♥</div></div><div class=container><a href=/es-es/ hreflang=es-es lang=es-es>Inicio en español</a></div></footer><script src=https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.min.js integrity=sha384-nsg8ua9HAw1y0W1btsyWgBklPnCUAFLuTMS2G72MMONqmOymq585AcH49TLBQObG crossorigin=anonymous></script></body></html>
