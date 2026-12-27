@@ -2,7 +2,7 @@
 linktitle: electronics
 title: Circuit construction
 highlight: true
-weight: 2
+weight: 5
 keywords:
 - reef-pi
 - reef tank
@@ -59,7 +59,7 @@ Various component of a reef-pi build may require different types of electrical p
 
 - Voltage regulators: These component stabilize a power source to a fixed voltage. These are popular component to ensure optimal performance to sensitive electronics and ensure their longevity. Depending upon the power source, they can be a must or good to have component in reef-pi build. reef-pi builds  involving unregulated power supplies must use voltage regulators for permanent installation. Voltage regulators can be fixed, providing a steady fixed voltage power source (such as lm7805 which gives steady 5 volt DC power) or adjustable (such as lm2596) that can be configured to provide stead voltage across a range. Use parts with verified ratings for your particular circuit; see the [component selection checklist](/guides/bom/). Throughout our build guides, we'll use LM2596 modules for different power sources.
 
-- Power mosfets or high power darlingtons: It is possible to control almost any DC equipment using reef pi, even if they don't support it out of the box. Example of these will relatively cheaper LED bulbs (Par38). For such cases users can almost always control the device's power source directly using a logic level power mosfet. This technique can be used to power custom DC power heads or fans. This is somewhat custom and reef-pi does not have any specific documentation, since it varies with individual cases, but consult the component manufacturer and [component selection checklist](/guides/bom/).
+- Power mosfets or high power darlingtons: It is possible to control almost any DC equipment using reef-pi, even if they don't support it out of the box. Example of these will relatively cheaper LED bulbs (Par38). For such cases users can almost always control the device's power source directly using a logic level power mosfet. This technique can be used to power custom DC power heads or fans. This is somewhat custom and reef-pi does not have any specific documentation, since it varies with individual cases, but consult the component manufacturer and [component selection checklist](/guides/bom/).
 
 #### Raspberry Pi pin layout
 

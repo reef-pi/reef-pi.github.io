@@ -4,7 +4,7 @@ date: 2017-07-25
 linktitle: Housing
 title: Enclosure construction
 highlight: true
-weight: 3
+weight: 7
 keywords:
 - reef-pi
 - reef tank
