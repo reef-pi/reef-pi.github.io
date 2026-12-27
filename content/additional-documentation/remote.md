@@ -1,44 +1,35 @@
 ---
-author: "HM3105"
-date: 2017-09-15
+author: "reef-pi contributors"
+date: 2026-12-27
 linktitle: remote
 title: Remote Access
 highlight: true
 weight: 5
 ---
 
-This guide  meant to assist in establishing a remote connection to your reef-pi main control page using one of the two popular options, [RealVNC](https://www.realvnc.com) and [Tor](https://www.torproject.org/projects/torbrowser.html.en). reef-pi is normally accessible only within the home wifi network, using any of these two approaches you can access reef-pi from anywhere.
+reef-pi is meant to be reached only on your home network. Its web interface and API are not hardened for the open internet, and some endpoints (such as `/x/metrics` when Prometheus is on) need no sign-in. **Do not forward a router port to reef-pi or put it on a public address.**
 
+To reach the controller from away, join the controller and your phone or laptop to a private network that only your devices can use, and open reef-pi over that.
 
-### RealVNC
+## Option 1: a private VPN (recommended)
 
-The first option is to use software such as Real VNC. They offer a cloud option that will allow you to access your Raspberry Pi from anywhere. Please note, this option logs you into the Pi like a remote desktop connection. From there you would be able to use Chromium in the Pi to access reef-pi. 
+A mesh VPN such as [Tailscale](https://tailscale.com/kb/1017/install) or your own [WireGuard](https://www.wireguard.com/quickstart/) server gives each device a private address that only your other devices can reach.
 
-This solution is available for both Android and iOS. Installation is easy, just follow the directions on the links below.
+1. Install the VPN on the Raspberry Pi and sign it in, following the VPN's own Raspberry Pi or Debian instructions.
+2. Install it on your phone or laptop and sign in to the same network.
+3. Open reef-pi at the Pi's VPN address, for example `http://100.x.y.z/`. Packaged reef-pi listens on port 80, so no port number is needed; a development build uses port 8080.
+4. Keep reef-pi's own user name and password changed from the default, and use the VPN's access controls to limit which devices can reach the Pi.
 
-- Raspberry Pi [instructions](https://www.realvnc.com/en/connect/docs/raspberry-pi.html#raspberry-pi-setup)
-- Software [download](https://www.realvnc.com/en/connect/download/viewer/)
+Tailscale addresses are in the `100.64.0.0/10` range. The [reef-pi iOS app](/guides/ios/) cannot use plain `http://` to such an address, because iOS blocks it. Use the web interface in Safari over the VPN instead.
 
-### TOR
+## Option 2: remote desktop on the Pi
 
-The other option is to use Tor. Tor has a nifty function that is fairly secure and relatively easy to set up called *Hidden Services*
+[Raspberry Pi Connect](https://www.raspberrypi.com/documentation/services/connect.html) lets you reach the Pi's desktop or shell from a browser, signed in with your Raspberry Pi ID. From the Pi's own browser you can then open reef-pi at `http://localhost/`. This needs Raspberry Pi OS with a desktop for screen sharing, and it is slower than a VPN.
 
-- We recommend following the [directions](https://www.symantec.com/connect/blogs/tor-hidden-services-home-device-and-services-security-and-privacy) provided by Symantec. At various place the guide gives you the code to enter in the command prompt. 
+## Before you rely on it
 
-- On step 3 where it tells you to "Edit file /etc/tor/torrc" you'll have to use the command "sudo nano /etc/tor/torrc".
+- Test remote access while you are at home, and keep a way to reach the Pi locally if the VPN stops.
+- A VPN does not replace alerts. Set up [notifications and telemetry](/additional-documentation/telemetry/) so you hear about problems without having to look.
+- Read [safety and bench validation](/additional-documentation/safety/) before changing equipment from a distance.
 
-- For step 4, follow the directions *except* make the following changes.
-
-```
-HiddenServiceDir /home/debian-tor/hidden_service/
-HiddenServicePort 8080 192.168.1.78:8080
-HiddenServiceAuthorizeClient stealth user1
-```
-
-You'll notice the IP address matches the local address used to access reef-pi via your local network, just make sure it matches with what you use to access the reef-pi over your local network.
-
-You can change the "user1" entry to whatever you want. Remember, the *stealth* entry right before the "user1" is important,  that entry makes your hidden service only viewable by people with the specific key (which you'll get in step 7. The "user1" generates a new key. If you want to have multiple users, just change the "user1" entry and you'll end up with a new key.
-
-Follow the rest of the directions for getting a Tor client and browser for your computer and Android device (haven't been able to locate an iOS option for this yet) and you will be ready to go.
-
-Please note: Tor is slow. Right after you've created your Hidden Service it may take 10 minutes for the Tor network to populate and allow the connection. In addition, it may take 1 minute for the reef-pi page to load. Once it's loaded them the delays are considerably reduced.
+Older versions of this page described Tor hidden services and RealVNC Connect. Those steps used onion-service options that current Tor no longer supports and are no longer recommended.
