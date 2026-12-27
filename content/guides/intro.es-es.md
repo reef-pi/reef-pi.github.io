@@ -27,15 +27,15 @@ Las guías de construcción individuales de reef-pi proporcionan enlaces para co
 
 Durante el proceso de construcción real, siga la guía de construcción específica del módulo. Consulte la [guía de circuitos (en inglés)](/guides/electronics/) para obtener instrucciones específicas de cableado. Esta es la parte más emocionante de la construcción. Asegúrese de tener todas las herramientas necesarias (por ejemplo, soldador, kit de taladro, etc.) de antemano. Hay algunos hilos de construcción de reef-pi existentes en reef2reef a los que los usuarios pueden referirse para obtener información sobre la cadena de suministro específica de su localidad o alternativas.
 
-A continuación se muestra una lista de guías introductorias sobre cómo construir un controlador reef-pi. Comience con la [primera guía](/es-es/guides/install/) y la [guía de interfaz 7.0 RC1](/es-es/guides/quickstart/) que cubre la instalación y configuración del software y luego use las guías específicas de características individuales para construir su controlador físico. Los tutoriales externos de Adafruit están en inglés y contienen ejemplos históricos. Algunas de las características, como [Auto Top Off](https://learn.adafruit.com/reef-pi-water-level-controller) o [Controlador de temperatura](https://learn.adafruit.com/reef-pi-guide-3-temperature-controller), dependen de otras características, como [Controlador de energía](https://learn.adafruit.com/reef-pi-power-controller).
+A continuación se muestra una lista de guías introductorias sobre cómo construir un controlador reef-pi. Comience con la [primera guía](/es-es/guides/install/) y la [guía de interfaz 7.0 RC1](/es-es/guides/quickstart/) que cubre la instalación y configuración del software y luego use las guías específicas de características individuales para construir su controlador físico. Las guías de construcción están en inglés. Algunas de las características, como [Auto Top Off](/guides/ato/) o [Controlador de temperatura](/guides/temperature/), dependen de otras características, como [Controlador de energía](/guides/power/).
 
 - [Instalación y configuración del software](/es-es/guides/install/)
-- [Controlador de energía](https://learn.adafruit.com/reef-pi-power-controller)
-- [Controlador de temperatura](https://learn.adafruit.com/reef-pi-guide-3-temperature-controller)
-- [Auto Top Off](https://learn.adafruit.com/reef-pi-water-level-controller)
-- [Controlador de luz](https://learn.adafruit.com/reef-pi-lighting-controller)
-- [Monitor de pH](https://learn.adafruit.com/reef-pi-guide-7-ph-monitoring)
-- [Controlador de dosificación](https://learn.adafruit.com/reef-pi-guide-5-dosing-controller)
+- [Controlador de energía](/guides/power/)
+- [Controlador de temperatura](/guides/temperature/)
+- [Auto Top Off](/guides/ato/)
+- [Controlador de luz](/guides/lighting/)
+- [Monitor de pH](/guides/ph/)
+- [Controlador de dosificación](/guides/doser/)
 
 Además de estas guías, se proporciona documentación adicional sobre personalización y solución de problemas en la sección de [guías](/es-es/guides/) aquí.
 
