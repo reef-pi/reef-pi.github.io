@@ -5,189 +5,64 @@ linktitle: devenvironment
 title: Development environment
 highlight: true
 weight: 7
-keywords:
-- reef-pi
-- reef tank
-- controller
-- raspberry pi
-- coral
 ---
 
-reef-pi is written in [go](https://golang.org/) and [react](https://facebook.github.io/react/). This guide will walk through the steps involved in setting up go, nodejs, and finally reef-pi development environment. This guide assume OSX or Linux as the development platform.  
+reef-pi uses Go modules, React and Vite. These commands describe the exact [7.0 RC1 source](https://github.com/reef-pi/reef-pi/tree/7.0-rc1); check your branch's toolchain files and CI if working on newer code. The published candidate's workstation/browser and architecture-package tests are described in its [release notes](https://github.com/reef-pi/reef-pi/releases/tag/7.0-rc1). This website update did not rebuild or retest the Go release.
 
-Windows is supported for client side development only.  Many reef-pi features depend on specific architecture and hardware features that are not available on Windows.  Mock implementations of certain hardware drivers are provided for Windows in order to facilitate UI development.  Any backend features should be developed using OSX or Linux.  
+## Toolchains
 
-### Setup go
-
-Install latest version of go. At the time of writing the guide, the latest version of go is 1.17. reef-pi should work with any version of go above 1.8.
-
-Use any one of these three ways to install go:
-
-1. I recommend using the official [go installation guide](https://golang.org/doc/install) to install go in your development machine.
-
-2. In most cases, for linux based development environment use distribution specific package managers (dnf or apt or yum) to download
-latest go. Ubuntu linux specific go installation instruction can be found [here](https://github.com/golang/go/wiki/Ubuntu)
-
-3. For OSX users, if you have homebrew installed, it is as simple as
-
-```
-brew install go
-```
-
-Irrespective of how you install go, make sure you set GOPATH environment variable. I recommend setting GOPATH environment variable inside your home
-directory, in a dedicated sub directory: `/Users/<name>/gospace`. Declare GOPATH in your .bashrc or .bash_profile so that it persist
-between sessions.
+Use a disposable Linux development environment (the candidate CI uses Ubuntu), not an installed aquarium host. The Go module declares 1.26.0; reproduce CI with **Go 1.26.2**. CI uses Node 22; the locked Vite and Redocly packages require Node 22.12 or newer within that line (and npm 10+ for Redocly). Install from official [Go](https://go.dev/doc/install) and [Node.js](https://nodejs.org/en/download) sources and check your versions. No GOPATH checkout or Yarn install is required.
 
 ```sh
-export GOPATH=/Users/<name>/gospace
+git clone --branch 7.0-rc1 https://github.com/reef-pi/reef-pi.git reef-pi-rc1
+cd reef-pi-rc1
+git rev-parse HEAD
+go version
+node --version
+npm --version
 ```
 
-### Setup nodejs and yarn
+Expected commit: `688e7ab67da028a31125db47e10d9e0980f522ad`. Record it and the actual toolchain versions when reproducing a problem. Relevant files: [go.mod](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/go.mod), [package-lock.json](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/package-lock.json), [Go CI](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/.github/workflows/go.yml), [frontend checks](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/.github/workflows/frontend-checks.yml).
 
-All the User Interface components in reef-pi is written using [react](https://facebook.github.io/react/), which requires nodejs
-for development. Follow the official nodejs [installation guide](https://docs.npmjs.com/getting-started/installing-node) to install nodejs in your development machine.
-reef-pi requires nodejs version 14.0 or above.
+## Build and run locally
 
-For OSX users, if you have homebrew installed, this is as simple as
-
-```
-brew install node
-```
-
-For Windows user, if you have [Chocolatey](https://chocolatey.org/) installed, nodejs can be installed with 
-
-```
-choco install nodejs
+```sh
+npm ci
+make go
+make ui
+make api-doc
 ```
 
-This will install both nodejs and npm, the package manager for nodejs based libraries. reef-pi uses npm to manage nodejs libraries.
+This builds `bin/reef-pi`, the Vite UI in `ui/` and the version-matched API specification in `ui/assets/`. The go module checksums and npm lockfile are the dependency inputs. See the [Makefile](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/Makefile).
 
+On a new isolated disposable checkout with no real hardware, database or sensitive network access, use:
 
-Install yarn by following the [official instruction](https://yarnpkg.com/getting-started/install)
-
-
-
-### Building and running reef-pi on developer machine
-
-Once go and nodejs is setup, you are ready to start with reef-pi code base itself.
-
-- Copy reef-pi code from github to your $GOPATH
-```
-git clone https://github.com/reef-pi/reef-pi.git $GOPATH/src/github.com/reef-pi/reef-pi
-```
-
-reef-pi project does not use any go package manager yet. A make target is used to get bare minimal dependencies from github.
-
-All following commands & instructions assume you are working from the reef-pi repository itself, i.e.
-
-```
-cd $GOPATH/src/github.com/reef-pi/reef-pi
-```
-
-- Download go and react dependencies  
-
-```
-make install
-```
-
-This will install reactjs, webpack and ancillary package used by reef-pi user interface (front end) code.
-
-- Build reef-pi binary and ui assets
-```
-make
-```
-
-- Finally, start reef-pi in dev_mode (so that all device drivers calls are ignored).
-```
+```sh
 make start-dev
 ```
 
-- You can try out the API with curl. Save the auth cookie by signing in, before making any subsequent API calls.
-```
-curl -X POST -c cookie.txt -d '{"user":"reef-pi", "password":"reef-pi"}' http://localhost:8080/auth/signin
-curl -b cookie.txt http://localhost:8080/api/drivers
-```
+Open http://127.0.0.1:8080/ from that environment and use development data only. **Warning:** although the browser uses loopback, RC1's `DEV_MODE=1` startup initializes a new database with `0.0.0.0:8080`, not a loopback-only listener. Use a private isolated VM/container or enforced firewall/access rules before starting it. The default database path for this invocation is `reef-pi.db` in the checkout, not the package service path. Never copy a production database into this development environment or connect actual peripherals/network drivers. Dev Mode replaces native pins/PWM and I²C with test paths; other configured drivers can still make real network calls. See [development startup settings](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/controller/daemon/settings.go) and [daemon config](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/controller/daemon/config.go). Stop the development process when done.
 
-- If you are doing UI development you can run `make ui-dev` to run webpack in development mode and regenerate assets
-upon any ui file save
-```
-make ui-dev
-```
+For a live UI build watcher, use `make ui-dev` in a separate terminal inside the same isolated checkout. It rebuilds the Vite assets, not the Go binary.
 
-Head over to your browser [http://localhost:8080/](http://localhost:8080) to see the reef-pi in action.
+## Tests and review
 
-### Running Automated Tests
+A focused change should include a regression test, locked dependency builds, appropriate API/UI verification and a PR. Reproduce the relevant subset of CI:
 
-reef-pi has the following automation tools to promote code quality:  
-
-- Go tests
-```
+```sh
 make test
-```
-
-- Javascript code linting
-```
-yarn run standard
-```
-
-- Javascript unit tests
-```
-yarn test
-```
-
-- To clean up everything(test databases, pre-built static assets of go binary) and start from scratch, run
-```
-make clean
-```
-
-- Automated smoke test: reef-pi has a comprehensive ui based end to end smoke test, that you can use to
-verify your development setup. Run these make targets in separate terminals
-```
-make start-dev
-make ui-dev
+go vet ./...
+npm run js-lint
+npm run jest -- --runInBand
+make check-spec
+npx playwright install --with-deps chromium
 make smoke
 ```
 
+The Playwright installer may need OS dependencies; set them up only on the disposable environment. Playwright's web server starts a dev controller and may reuse a running server outside CI; ensure the only process/DB on port 8080 belongs to this fixture. Do not run these tests against real aquarium services. Additional targets include `make race`, `make coverage`, `make integration-smoke`, and `make a11y`. See the [browser config](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/playwright.config.js) and [integration CI workflow](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/.github/workflows/integration-smoke.yml).
 
-### Running reef-pi on a raspberry pi
+For API changes, edit `openapi/openapi.yaml` and use `make spec` to regenerate bindings, `make lint-spec` to lint, and `make check-spec` to verify generated files match source. Review any generated diffs before committing. The `make clean` target recursively deletes database, certificate and key files in the checkout; use only in throwaway work directories after verifying that nothing valuable is there.
 
-It is likely you would want to test out a new feature on a physical raspberry pi once you have written the code for a new feature. The default make target will create development machine specific binary. For Raspberry Pi, reef-pi needs to be compiled for ARM 6 (raspberry pi zero) or ARM7 architecture. reef-pi's [Makefile](https://github.com/reef-pi/reef-pi/blob/master/Makefile)
-has predefined target for this. To create raspberry pi 3 or 2 specific binary, run
+For screenshot updates, `make guide-screenshots GUIDE=3` exercises the synthetic guide fixture for the temperature guide; use the correct release checkout and review the resulting screenshot content. See [guide regeneration](https://github.com/reef-pi/reef-pi/tree/7.0-rc1/docs/guides).
 
-```
-make pi
-```
-
-To create pi zero specific binary, run
-
-```
-make pi-zero
-```
-
-Next generate a debian package for the pi zero. This will package the javascript front end, along side systemd unit files and a stock configuration file. 
-
-```
-make deb
-```
-
-This debian package can be copied over to a Raspberry Pi computer and run there.
-
-```
-scp reef-pi-x.x.x.deb pi@<IP>:.
-```
-
-To install the new package on pi zero, run
-```
-sudo dpkg -i reef-pi-x.x.x.deb
-```
-
-This will install reef-pi binary, create the necessary directory structure, install and start reef-pi systemd service. You can check status of reef-pi service with
-```
-sudo systemctl status reef-pi.service
-```
-
-Note, if theres an already installed reef-pi, you have to remove it first. To do so, use the following command:
-
-```
-sudo apt-get remove -y --purge reef-pi
-```
+For physical tests, use [driver inventory](/additional-documentation/drivers/) and the [bench safety matrix](/additional-documentation/safety/). A cross-build, UI smoke test or mock driver cannot prove actual GPIO/PWM/I²C behavior. See the [package workflow](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/.github/workflows/deb.yml) for architecture build inputs and package verification; do not treat arbitrary locally built packages as a published release. Document the source commit, package architecture, OS/kernel and precise acceptance evidence.

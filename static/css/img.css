@@ -1,3 +1,53 @@
 img {
     max-width: 100%;
 }
+
+/* Visible keyboard focus and underlined, higher-contrast content links. */
+.container a {
+    color: #176b29;
+    text-decoration: underline;
+}
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid #07588c !important;
+    outline-offset: 3px;
+}
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -10rem;
+    background: #fff;
+    color: #07588c;
+    padding: .75rem 1rem;
+    z-index: 1000;
+}
+.skip-link:focus {
+    top: 1rem;
+}
+.historical-examples {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+.historical-examples img {
+    width: calc(50% - .5rem);
+    height: auto;
+    object-fit: contain;
+}
+@media (max-width: 600px) {
+    .historical-examples img {
+        width: 100%;
+    }
+}
+.blogpost table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+}
+.blogpost th, .blogpost td {
+    padding: .5rem;
+    border: 1px solid #b6b6b6;
+}
+.blogpost pre {
+    overflow-x: auto;
+}

@@ -32,7 +32,11 @@
   </head>
   <body>
     <div id="content">
-      {{- block "main" . }}{{- end }}
+      <a class="skip-link" href="#main-content">{{ if eq .Language.Lang "es-es" }}Saltar al contenido{{ else }}Skip to content{{ end }}</a>
+      {{ partial "header" . }}
+      <main id="main-content" tabindex="-1">
+        {{- block "main" . }}{{- end }}
+      </main>
     </div>
     <!-- Footer -->
     {{ partial "footer" . }}
