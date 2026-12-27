@@ -15,10 +15,10 @@ keywords:
 
 ### reef-pi installation and configuration
 
-- HDMI cable and monitor or TV
-- USB based keyboard and mouse
-- USB TTL Cable
-- A computer with SD card reader
+- A computer with an SD card reader, to write Raspberry Pi OS with [Raspberry Pi Imager](https://www.raspberrypi.com/software/)
+- A network the Pi can join (Wi-Fi details or an Ethernet cable)
+
+The [installation guide](/guides/install/) and [headless setup](/additional-documentation/headless/) configure the Pi over SSH, so a monitor and keyboard are optional. Keep a micro-HDMI cable (Pi 4 and 5) or mini-HDMI cable (Pi Zero), a monitor and a USB keyboard handy for recovery if the Pi doesn't join the network.
 
 
 ### Wiring and testing electronics

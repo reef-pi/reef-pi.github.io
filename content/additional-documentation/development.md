@@ -45,6 +45,28 @@ Open http://127.0.0.1:8080/ from that environment and use development data only.
 
 For a live UI build watcher, use `make ui-dev` in a separate terminal inside the same isolated checkout. It rebuilds the Vite assets, not the Go binary.
 
+## Contributing to main
+
+New work goes to the `main` branch, which may be ahead of RC1. Before you open a pull request:
+
+- Create a feature branch first; never commit to `main` directly. Keep to one pull request per issue.
+- Follow the repository's own rules in [CLAUDE.md](https://github.com/reef-pi/reef-pi/blob/main/CLAUDE.md) and [AGENTS.md](https://github.com/reef-pi/reef-pi/blob/main/AGENTS.md). UI work uses the design tokens in `front-end/assets/sass/_tokens.scss` (mirrored in `front-end/design-system/colors_and_type.css`): no raw hex colours in new code, use `var(--reefpi-*)`.
+- Run the checks CI runs on main. CI uses the newest Go 1.26 release and Node 22:
+
+```sh
+make lint-check                      # gofmt and goimports (go install golang.org/x/tools/cmd/goimports@v0.31.0)
+make test                            # Go tests with the race detector
+npm run sass-lint
+npm run token-diff                   # design tokens match the design system
+npm run contrast-check
+npm run bootstrap-class-check
+npm run js-lint
+npm run jest
+npm run translations:chk             # every string is in every translation file
+```
+
+[CI reproduction notes](https://github.com/reef-pi/reef-pi/blob/main/docs/ci-reproduction.md) explain how to match CI more closely.
+
 ## Tests and review
 
 A focused change should include a regression test, locked dependency builds, appropriate API/UI verification and a PR. Reproduce the relevant subset of CI:
