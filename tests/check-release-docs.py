@@ -110,4 +110,13 @@ for home, route in (('index.html', '/guides/ios/'), ('es-es/index.html', '/es-es
 ios = (root / 'guides/ios/index.html').read_text()
 for text in ('Local Network', 'server.crt', 'reef-pi/reef-pi-iOS', 'not in the App Store'):
     assert text in ios, text
+# The seven build guides, published from reef-pi docs/guides (issue #54).
+for slug in ('setup', 'power', 'temperature', 'ato', 'lighting', 'ph', 'doser'):
+    page = root / 'guides' / slug / 'index.html'
+    assert page.is_file(), f'Missing build guide: {slug}'
+    html = page.read_text()
+    assert 'refreshed for reef-pi 7.0' in html and 'Changes for 7.0' not in html, slug
+    assert any((root / 'guides' / slug / 'images').glob('*.png')), f'{slug}: screenshots missing'
+    assert '/guides/' + slug + '/' in Page(root / 'index.html').links or slug == 'setup', slug
+assert 'reef-pi-4.3' not in (root / 'guides/setup/index.html').read_text()
 print('Release navigation, package/API, safety, UI, drivers, observability and Spanish summary checks passed')

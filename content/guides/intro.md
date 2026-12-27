@@ -27,15 +27,15 @@ Individual reef-pi build guides provide links to purchase required components. O
 
 During the actual build process, follow the module specific build guide. Refer to the [circuit guide](/guides/electronics) for wiring specific instructions. This is the most exciting part of the build. Make sure you have all required tools (e.g. soldering iron, drill kit etc) beforehand. There are few existing reef-pi build threads in reef2reef that users can refer to for getting locality specific supply chain information or alternatives.
 
-Following is a list of introductory guides on how to build reef-pi controller. Start with the [first guide](/guides/install/) and the [7.0 RC1 UI quick-start](/guides/quickstart/) that covers software installation & configuration and then use the individual feature specific guides to build your physical controller. Some of the features such as [Auto Top Off](https://learn.adafruit.com/reef-pi-water-level-controller) or [Temperature controller](https://learn.adafruit.com/reef-pi-guide-3-temperature-controller) relies on other features, like [Power controller](https://learn.adafruit.com/reef-pi-power-controller).
+Following is a list of introductory guides on how to build reef-pi controller. Start with the [first guide](/guides/install/) and the [7.0 RC1 UI quick-start](/guides/quickstart/) that covers software installation & configuration and then use the individual feature specific guides to build your physical controller. Some of the features such as [Auto Top Off](/guides/ato/) or [Temperature controller](/guides/temperature/) relies on other features, like [Power controller](/guides/power/).
 
   - [Software installation & configuration](/guides/install/)
-  - [Power controller](https://learn.adafruit.com/reef-pi-power-controller)
-  - [Temperature controller](https://learn.adafruit.com/reef-pi-guide-3-temperature-controller)
-  - [Auto Top Off]( https://learn.adafruit.com/reef-pi-water-level-controller)
-  - [Light controller](https://learn.adafruit.com/reef-pi-lighting-controller)
-  - [pH Monitor](https://learn.adafruit.com/reef-pi-guide-7-ph-monitoring)
-  - [Dosing controller](https://learn.adafruit.com/reef-pi-guide-5-dosing-controller)
+  - [Power controller](/guides/power/)
+  - [Temperature controller](/guides/temperature/)
+  - [Auto Top Off]( /guides/ato/)
+  - [Light controller](/guides/lighting/)
+  - [pH Monitor](/guides/ph/)
+  - [Dosing controller](/guides/doser/)
 
 In addition to these guides, further documentation around customization and troubleshooting is provided in the [guides](/guides) section here.
 

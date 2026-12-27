@@ -6,7 +6,7 @@ aliases:
 - /build-guides/
 ---
 
-This section of the website complements the [adafruit guides](https://learn.adafruit.com/search?q=reef-pi) with  details around few common aspects of building reef-pi, including housing and electronics.
+This section has the seven reef-pi build guides, refreshed for 7.0: [setup](/guides/setup/), [power](/guides/power/), [temperature](/guides/temperature/), [water level (ATO)](/guides/ato/), [lights](/guides/lighting/), [pH](/guides/ph/) and [dosing](/guides/doser/), plus details on common parts of a build such as housing and electronics. The original versions are on [Adafruit Learn](https://learn.adafruit.com/search?q=reef-pi).
 
 Start with the [installation and download guide](/guides/install/) for current release information.
 
