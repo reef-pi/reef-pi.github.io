@@ -13,104 +13,45 @@ keywords:
 - coral
 ---
 
-- Check if reef-pi is running
+If a controller is behaving unexpectedly, protect livestock first and isolate equipment safely. Use a spare with inert outputs when reproducing bugs. See [safety and bench testing](/additional-documentation/safety/). Do not wipe a database to diagnose a fault.
 
-```
-sudo systemctl status reef-pi.service
-```
+## Identify the build and service health
 
-- Check for errors in log
-
-```
-sudo journalctl -fu reef-pi.service
-```
-
-- Connecting reef-pi using a TTL cable. Adafruit has an excellent [tutorial](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-5-using-a-console-cable?view=all) on how to use USB TTL cable to configure raspberry pi, in cases where display and keyboard is not available.
-
-
-- Check reef-pi version (helps in bug reports)
-
-```
+```sh
 reef-pi -version
+dpkg-query -W reef-pi
+dpkg --print-architecture
+uname -m
+cat /etc/os-release
+systemctl status reef-pi.service
+sudo journalctl -u reef-pi.service -n 100 --no-pager
+systemctl cat reef-pi.service
+timedatectl status
 ```
 
-- Resetting reef-pi's database
+Check that the package matches the installed OS architecture, and that the system clock and time zone match the intended schedule. If startup fails after changing the OS or package, retain logs and use the [installation](/guides/install/) and [upgrade](/additional-documentation/upgrade/) guides. For remote access issues, use the [headless guide](/additional-documentation/headless/) and a local console as fallback.
 
-```
-sudo systemctl stop reef-pi.service
-sudo rm -rf /var/lib/reef-pi/reef-pi.db
-sudo systemctl start reef-pi.service
-```
+## Check control and telemetry
 
-- One of the common reason gotcha is dev_mode being enabled. Dev mode allows reef-pi development in non-raspberry pi system and it mask all physical control (they are faked out). Make sure dev_mode is disabled or unchecked, under **Configuration -> Settings -> Capabilities**. Note: changing any of the capabilities will require a reload to take effect.
+Review actual connector assignments, capability settings, driver availability and sensor readings. Development mode can substitute simulated behavior; successful simulation is not proof of physical device control. Do not arbitrarily enable interfaces or toggle unfamiliar outputs. Magnitudes and polarity must match the actual device. An independent safe measurement is necessary to prove OFF. Verify the freshwater or marine controller's settings after every update.
 
-- Troubleshooting circuits: A common mistake is to have loose connection across jumper wires or pins. A systematic way to identify and fix them is to check for continuity using a multimeter. Another common mistake is to have shorted or mismatched wiring (such as transistor based circuits), which can be identified by checking expected voltage at every connection.
+For timers/macros and ATO use the [automation guide](/guides/automation/); inspect log errors and clock settings before changing schedules. For telemetry see [telemetry background](/additional-documentation/telemetry/) and the installed version's actual settings. An API response or displayed value is not an independent measurement.
 
-- reef-pi uses the time settings from raspberry pi/raspbian. If timer are not acting as expected check if system time is configured correctly. Make sure timezone is configured correctly using **raspi-config**. 
+## Database diagnostics
 
-- reef-pi API can be used for a variety of troubleshooting purpose, specifically when the UI is problematic. To use the API, use curl. reef-pi uses cookie based authentication, users have to create a auth cookie first and then use it for all further API based operations. API covers all aspects of reef-pi and powers the UI. Here is an example of listing number of equipments
+First make a [verified backup](/additional-documentation/backup/). The [RC1 db command](https://github.com/reef-pi/reef-pi/blob/7.0-rc1/commands/db.go) bypasses the controller layer and must not be run against a live database. Use the matching version, a spare isolated controller that is stopped and a separate disposable copy of the database. Begin with read-only introspection:
 
-```
-curl -X POST -c cookie.txt -d '{"user":"reef-pi", "password":"reef-pi"}' http://reef-pi.local/auth/signin
-curl -b cookie.txt http://reef-pi.local/api/equipment
-```
-API can be used to create backup, check a specific equipment, ato, ph probe etc, or to automate more complex workflows using ancillary scripts. 
-
-
-
-- Using reef-pi db command
-
-`reef-pi db` is a sub command made to update and retrieve reef-pi data from the database itself bypassing controller and UI layer. It is intended to be used
-for troubleshooting and fixing reef-pi from data induced issues.
-```
+```sh
 reef-pi db --help
-```
-```
-Usage of db:
-  -input string
-    	Input json file
-  -output string
-    	Output json file
-  -store string
-    	Database storage file (default "/var/lib/reef-pi/reef-pi.db")
-```
-All configuration and controller data in reef-pi are stored as elements in distinct buckets. Individual modules have their own buckets. For example, equipment details are stored
-inside the "equipment" bucket. reef-pi db command operates on buckets and elements inside a bucket. It is not aware of any other controller level details.
-
-Example use of the *db* command:
-
-List buckets:
-```
-sudo reef-pi db buckets
-```
-```
-analog_inputs
-ato
-ato_usage
-doser
-doser_usage
-drivers
+reef-pi db -store /path/to/disposable-copy.db buckets
 ```
 
-List elements inside a bucket. Here each element in ato bucket represent individual ato's defined by the user.
-```
-sudo reef-pi db list ato
-```
-Show details of ato with id "1"
-```
-sudo reef-pi db show ato 1
-```
-Update details of ato with id 1
-```
-cat ato.json | sudo reef-pi db update
-```
+Use the actual bucket names returned by that command. Do not post raw database entries: they can reveal credentials/settings. Direct updates or deletes bypass normal validation, so do not use them as routine maintenance. Restore a known-good backup or offline image if repair fails.
 
-Delete analog input connector with id 1
-```
-sudo reef-pi db delete analog_inputs 1
-```
+For API diagnosis, follow the [version-matched API guide](/additional-documentation/open-api/) on a trusted network. Avoid plaintext credentials in shell history and never publish session cookies.
 
+## Report a reproducible problem
 
-- What information to share when asking for help? If you are still stuck, feel free to reach out to reef2reef thread on reef-pi. Please note down reef-pi version, Pi version, circuit details (an image will be very helpful) and shared those details while asking question. They help deducing the issues faster.
+Include the exact build, board and OS, package architecture, connector type, expected vs actual behavior, timestamp and minimal reproduction on a spare, plus redacted logs. For safety issues include independently measured output state and timing, not just UI screenshots. Do not include private backups, passwords, tokens or network credentials.
 
-
+Report software issues at [reef-pi/reef-pi](https://github.com/reef-pi/reef-pi/issues) or discuss them in the [reef2reef community thread](https://www.reef2reef.com/threads/reef-pi-an-open-source-raspberry-pi-based-reef-tank-controller.289256).

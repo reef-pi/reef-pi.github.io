@@ -1,0 +1,6 @@
+{{ define "main" }}
+<div class="container">
+  <h1>{{ if eq .Language.Lang "es-es" }}Página no encontrada{{ else }}Page not found{{ end }}</h1>
+  <p><a href="{{ .Site.Home.RelPermalink }}">{{ if eq .Language.Lang "es-es" }}Volver al inicio{{ else }}Return to the homepage{{ end }}</a></p>
+</div>
+{{ end }}

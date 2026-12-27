@@ -1,25 +1,22 @@
-<div class="container mb-3">
-  <nav class="navbar navbar-expand-lg">
+<header class="container mb-3">
+  <nav class="navbar navbar-expand-lg" aria-label="{{ if eq .Language.Lang "es-es" }}Navegación principal{{ else }}Main navigation{{ end }}">
     <div class="container-fluid">
-      <a class="navbar-brand d-flex align-items-center" href="{{ .Site.BaseURL }}">
+      <a class="navbar-brand d-flex align-items-center" href="{{ .Site.Home.RelPermalink }}">
         <img src="{{ .Site.BaseURL }}img/reef-pi-mark.svg" width="48" height="48" alt="" class="me-2">
-        <span class='h3 mb-0'>reef-pi</span>
+        <span class="h3 mb-0">reef-pi</span>
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar">
-        <i class="fa fa-bars"></i>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-label="{{ if eq .Language.Lang "es-es" }}Abrir menú{{ else }}Toggle navigation{{ end }}" aria-expanded="false">
+        <i class="fa fa-bars" aria-hidden="true"></i>
       </button>
-
       <div id="navbar" class="collapse navbar-collapse">
         <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-          {{ if .Site.Menus.main }}
-            {{ range .Site.Menus.main }}
-              <li class="nav-item">
-                <li><a class="nav-link" href="{{ .URL }}">{{ .Name | upper }}</a></li>
-              </li>
-            {{ end }}
+          {{ range .Site.Menus.main }}
+            <li class="nav-item">
+              <a class="nav-link" href="{{ .URL }}">{{ .Name | upper }}</a>
+            </li>
           {{ end }}
         </ul>
       </div>
     </div>
-  </div>
-</nav>
+  </nav>
+</header>
