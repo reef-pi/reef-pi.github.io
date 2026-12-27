@@ -1,7 +1,8 @@
 baseURL = "https://reef-pi.github.io/"
 DefaultContentLanguage = "en-us"
 theme = "hugo-sustain"
-googleAnalytics = "UA-102968086-1"
+disableKinds = ["taxonomy", "taxonomyTerm"]
+enableRobotsTXT = true
 
 [params]
 Author = "Ranjib Dey"
