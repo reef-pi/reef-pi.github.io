@@ -6,7 +6,7 @@ enableRobotsTXT = true
 
 [params]
 Author = "Ranjib Dey"
-Description = "reef-pi - An opensource reef tank controller based on Raspberry Pi"
+Description = "reef-pi - An open-source reef tank controller based on Raspberry Pi"
 custom_css = ["css/img.css", "css/brand.css"]
 
 [params.social]
@@ -38,10 +38,12 @@ custom_css = ["css/img.css", "css/brand.css"]
     weight = 2
     LanguageName = "Español"
     title = "reef-pi - Un controlador para acuario marino basado en Raspberry Pi"
+    [languages.es-es.params]
+      Description = "reef-pi - Un controlador de código abierto para acuarios marinos basado en Raspberry Pi"
 
   [languages.es-es.menus]
     [[languages.es-es.menus.main]]
-      name = "Guias"
+      name = "Guías"
       identifier = "guides"
       weight = 50
       url = '/es-es/guides/'
