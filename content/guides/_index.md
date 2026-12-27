@@ -12,3 +12,5 @@ Start with the [installation and download guide](/guides/install/) for current r
 Read [safety and bench validation](/additional-documentation/safety/) and [automation, timers and ATO](/guides/automation/) before connecting equipment.
 
 The [7.0 RC1 UI quick-start](/guides/quickstart/) explains dashboard customization and the main features of the candidate.
+
+The [iOS app](/guides/ios/) page explains how to connect the reef-pi iPhone app to your controller.
