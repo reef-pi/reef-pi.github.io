@@ -104,4 +104,10 @@ for route, english, phrase in [
 old_trouble = root / 'additional-documentation/troubleshooting/index.html'
 assert old_trouble.is_file(), 'Missing alias for /additional-documentation/troubleshooting/'
 assert 'https://reef-pi.github.io/guides/troubleshooting/' in Page(old_trouble).links
+# iOS app page, linked from both home pages.
+for home, route in (('index.html', '/guides/ios/'), ('es-es/index.html', '/es-es/guides/ios/')):
+    assert route in Page(root / home).links, home
+ios = (root / 'guides/ios/index.html').read_text()
+for text in ('Local Network', 'server.crt', 'reef-pi/reef-pi-iOS', 'not in the App Store'):
+    assert text in ios, text
 print('Release navigation, package/API, safety, UI, drivers, observability and Spanish summary checks passed')
