@@ -35,6 +35,17 @@ The candidate's Debian version is `7.0~rc1` (Git tag `7.0-rc1`), which sorts aft
 5. Refresh the browser (including cached assets). Verify saved equipment, connector assignments, timer schedules, macros, sensors, calibration, alerts, dashboard, and telemetry. Test output shutdown and restart with independent measurements on inert loads, including failure and timeout cases.
 6. If a check fails, stop the candidate and record the version, board, OS, redacted logs and exact reproduction. Do not reconnect live equipment.
 
+## In-app software update
+
+**Configuration → Admin → Software update** (and `reef-pi install -version V` on the command line) installs a release by its version name, for example `7.0-rc1`. It is quick, but it skips every check on this page:
+
+- It downloads the package from GitHub releases and installs it without checking a checksum.
+- It takes no backup of the database or configuration.
+- It stops the service, runs `dpkg -i` and starts the service again. If the install fails, the service can be left stopped; start it with `sudo systemctl start reef-pi.service`.
+- It picks the package from the Pi's architecture: Pi Zero/1 (`armv6`), 32-bit Pi (`pi3`) or 64-bit Pi OS (`piarm64`). It has no case for x86 machines, which get the Pi package and fail to install it.
+
+Use it only on a spare controller, after a [backup](/additional-documentation/backup/). For a working aquarium, use the manual steps above.
+
 ## Rollback
 
 Power off the spare safely, replace its candidate boot media with the known-good original or verified offline image, and boot with outputs still disconnected. Confirm the original service, database and settings work, then repeat the relevant physical safety checks. Never open a migrated database with an older version merely because a package downgrade succeeds. Retain the failed candidate data for debugging, separately and securely.
