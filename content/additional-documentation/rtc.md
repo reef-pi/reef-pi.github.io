@@ -15,8 +15,11 @@ keywords:
 - clock
 ---
 
-Raspberry Pi doesn't have a [Real-time clock](https://en.wikipedia.org/wiki/Real-time_clock) integrated, so It can be added as an external module.
+A [real-time clock](https://en.wikipedia.org/wiki/Real-time_clock) keeps the time while the Pi is off or offline, so timers and lighting schedules start at the right time after a power cut without waiting for the network.
 
-There are a lot of guides to follow to add an RTC module:
+- **Raspberry Pi 5 and 500** have a real-time clock built in. Fit the official rechargeable battery to the J5 (BAT) connector and it keeps time while unpowered; see the [Raspberry Pi documentation](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#real-time-clock-rtc).
+- **Older models** (Pi 4, Pi 3, Pi Zero) have no clock and need an external I²C module, such as a DS3231 board.
+
+Guides for adding an external module:
 - https://learn.adafruit.com/adding-a-real-time-clock-to-raspberry-pi
 - https://pimylifeup.com/raspberry-pi-rtc/
