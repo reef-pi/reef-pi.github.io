@@ -1,6 +1,7 @@
 ---
 author: "Ranjib Dey"
 date: 2021-07-27
+title: Guides
 aliases:
 - /build-guides/
 ---

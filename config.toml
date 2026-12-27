@@ -7,7 +7,7 @@ enableRobotsTXT = true
 [params]
 Author = "Ranjib Dey"
 Description = "reef-pi - An opensource reef tank controller based on Raspberry Pi"
-custom_css = ["css/img.css"]
+custom_css = ["css/img.css", "css/brand.css"]
 
 [params.social]
   Github    = "reef-pi"

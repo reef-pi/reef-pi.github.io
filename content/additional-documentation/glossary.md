@@ -56,7 +56,7 @@ A multi-socketed component used to create and test circuitry used for reef-pi bu
 
 #### Build Guides
 
-Reef-pi specific guides that describe the components needs and the steps used to create a power controller, ATO, LED Controller (named LED Lighting), Temperature Controller, Dosing Controller, All-in-one Controller, etc. The page is located at https://reef-pi.github.io/guides/.
+reef-pi specific guides that describe the components needs and the steps used to create a power controller, ATO, LED Controller (named LED Lighting), Temperature Controller, Dosing Controller, All-in-one Controller, etc. The page is located at https://reef-pi.github.io/guides/.
 
 #### Commit
 
@@ -64,7 +64,7 @@ Takes a snapshot of the project in a local repository after adding information, 
 
 #### Cron
 
-A software utility that is a time-based job scheduler for Reef-Pi. It is used to schedule jobs (commands or shell scripts) to run periodically at fixed times, dates, or intervals.
+A software utility that is a time-based job scheduler for reef-pi. It is used to schedule jobs (commands or shell scripts) to run periodically at fixed times, dates, or intervals.
 
 #### DC female panel mount barrel jack
 
@@ -72,7 +72,7 @@ A component used in the temperature controller and possibly other builds.
 
 #### General Guides
 
-Reef-pi specific guides used to install and configure reef-pi, touchscreen, How to Build A Housing, How To Ask For Help, Troubleshooting, overview of Electronic Components, etc.  The page is located at https://reef-pi.github.io/guides/.
+reef-pi specific guides used to install and configure reef-pi, touchscreen, How to Build A Housing, How To Ask For Help, Troubleshooting, overview of Electronic Components, etc.  The page is located at https://reef-pi.github.io/guides/.
 
 #### Git
 
@@ -128,7 +128,7 @@ Pulse Width Modulation - A method of diming leds current by pulsing current.
 
 #### Raspberry Pi
 
-A single board computer that is used in the Reef-pi controller.  Depending on the requirements, a Pi zero or Pi B may be used instead of the Pi 3.
+A single board computer that is used in the reef-pi controller.  Depending on the requirements, a Pi zero or Pi B may be used instead of the Pi 3.
 
 #### Raspberry Pi 7" Touchscreen
 
@@ -172,4 +172,4 @@ A cable used to connect the Raspberry Pi to a computer or monitor. There are dif
 
 #### YAML
 
-YAML Ain't Markup Language - A a human-readable data serialization language. It is commonly used for configuration files like the one in the early versions of Reef-Pi.
+YAML Ain't Markup Language - A a human-readable data serialization language. It is commonly used for configuration files like the one in the early versions of reef-pi.

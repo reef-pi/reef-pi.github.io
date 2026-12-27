@@ -3,7 +3,7 @@ author: "reef-pi contributors"
 title: Automation, timers and one-shot top-off
 linktitle: Automation and ATO
 highlight: true
-weight: 3
+weight: 4
 ---
 
 This guide describes the published [7.0 RC1](https://github.com/reef-pi/reef-pi/releases/tag/7.0-rc1), not later development builds. It is for a spare controller, with a safe low-voltage dummy load and independent observation. Read the [safety checklist](/additional-documentation/safety/) first. Do not use this candidate for unattended aquarium top-off.

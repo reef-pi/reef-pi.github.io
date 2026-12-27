@@ -2,7 +2,7 @@
 author: "Ranjib Dey"
 date: 2017-07-21
 linktitle: additional
-title: additional documentation
+title: Additional documentation
 highlight: true
 ---
 

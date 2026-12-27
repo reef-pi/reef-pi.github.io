@@ -3,7 +3,7 @@ author: "reef-pi contributors"
 title: "7.0 RC1: UI and feature quick-start"
 linktitle: 7.0 UI quick-start
 highlight: true
-weight: 2
+weight: 3
 ---
 
 This walkthrough is for the published [7.0 RC1](https://github.com/reef-pi/reef-pi/releases/tag/7.0-rc1), which introduces the Aquatic Precision responsive interface. Use a spare controller, synthetic data or inert bench fixtures, not an operating aquarium. See [installation and downloads](/guides/install/), [safety](/additional-documentation/safety/) and [backup and restore](/additional-documentation/backup/) before starting. The candidate has passed workstation/browser and isolated Pi package smoke tests, but physical output shutdown, real upgrades and unattended operation are not certified.

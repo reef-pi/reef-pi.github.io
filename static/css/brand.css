@@ -1,0 +1,67 @@
+/* reef-pi web UI look for the docs site.
+   Fonts and colours copied from reef-pi front-end/design-system/colors_and_type.css
+   (light theme, "Aquatic Precision"). Keep in step with that file. */
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 200 800; font-display: swap; src: url('../fonts/manrope-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Manrope'; font-style: normal; font-weight: 200 800; font-display: swap; src: url('../fonts/manrope-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+A720-A7FF; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap; src: url('../fonts/jetbrains-mono-latin.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap; src: url('../fonts/jetbrains-mono-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+A720-A7FF; }
+
+:root {
+  --reefpi-font-web: 'Manrope', 'Century Gothic', system-ui, sans-serif;
+  --reefpi-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  --reefpi-color-brand: #0f766e;
+  --reefpi-color-brand-dark: #115e59;
+  --reefpi-color-focus: #0f766e;
+  --reefpi-color-surface: #f8fafc;
+  --reefpi-color-surface-elevated: #ffffff;
+  --reefpi-color-surface-sunken: #f1f5f9;
+  --reefpi-color-border: #e2e8f0;
+  --reefpi-color-text: #0f172a;
+  --reefpi-color-text-muted: #64748b;
+}
+
+body {
+  font-family: var(--reefpi-font-web);
+  color: var(--reefpi-color-text);
+  background-color: var(--reefpi-color-surface-elevated);
+}
+code, pre, kbd, samp {
+  font-family: var(--reefpi-font-mono);
+}
+pre {
+  background-color: var(--reefpi-color-surface-sunken);
+  border: 1px solid var(--reefpi-color-border);
+  border-radius: .375rem;
+  padding: .75rem;
+}
+h1, h2, h3, h4, h5, h6, .h3 {
+  color: var(--reefpi-color-text);
+  font-weight: 700;
+}
+a, .container a {
+  color: var(--reefpi-color-brand);
+}
+a:hover, a:focus, .container a:hover, .container a:focus {
+  color: var(--reefpi-color-brand-dark);
+}
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--reefpi-color-focus) !important;
+  outline-offset: 3px;
+}
+.skip-link {
+  color: var(--reefpi-color-brand-dark);
+}
+.navbar-brand, .navbar-brand:hover {
+  color: var(--reefpi-color-text);
+  text-decoration: none;
+}
+.nav-link {
+  color: var(--reefpi-color-text-muted);
+  font-weight: 600;
+}
+.nav-link:hover, .nav-link:focus {
+  color: var(--reefpi-color-brand);
+}
+.text-muted {
+  color: var(--reefpi-color-text-muted) !important;
+}

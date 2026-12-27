@@ -2,7 +2,7 @@
 title: "7.0 RC1: guía breve de interfaz"
 linktitle: Interfaz 7.0
 highlight: true
-weight: 2
+weight: 3
 ---
 
 Este resumen complementa la [guía completa con ejemplos visuales (en inglés)](/guides/quickstart/), basada en la versión publicada [7.0 RC1](https://github.com/reef-pi/reef-pi/releases/tag/7.0-rc1). Las imágenes de esa guía son capturas públicas anteriores de desarrollo con datos de ejemplo, no una nueva prueba física de la versión RC1. Utilice solo un controlador de repuesto y una carga inerte; lea primero la [seguridad de laboratorio](/es-es/additional-documentation/safety/).

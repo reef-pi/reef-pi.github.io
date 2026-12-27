@@ -2,7 +2,7 @@
 title: Component selection checklist
 linktitle: Parts and materials
 highlight: true
-weight: 4
+weight: 6
 aliases:
 - /general-guides/bom/
 ---
